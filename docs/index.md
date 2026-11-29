@@ -22,3 +22,4 @@ If you're setting up a server for your team, [install the server](admin/install.
 ## Current Limitations
 
 - HTTPS in the server itself. See [Set up the server](admin/setup.md#keep-traffic-private).
+- Sending email through mail servers that only offer port 587 with STARTTLS. See [Configuration](admin/configuration.md#email).
