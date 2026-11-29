@@ -44,7 +44,7 @@ The presets add patterns for:
 
 ## Branches
 
-Each rule has at least one **destination branch**, chosen from the repository's branches. Deleting a branch takes it out of the rules it's a destination of.
+Each rule has at least one **destination branch**, chosen from the repository's branches. A branch can't be deleted while it's a destination of any rule, or while files are locked on it or toward it.
 
 **Excluded branches** are optional. Give each one as a full branch name, such as `main/experiment`, or with wildcards, such as `main/experiments/*` or `*/art-concepts/*`. Don't start or end them with `/`.
 

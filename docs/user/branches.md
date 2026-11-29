@@ -27,6 +27,27 @@ You can't switch while you have pending changes, or while a merge is in progress
 
 New commits always go on a branch's latest commit, so switching to an older commit is for looking at the files as they were. To make changes from there, create a branch from it.
 
-## Rename and delete branches
+## Rename a branch
 
-Renaming and deleting branches aren't available in the GUI client yet. The **Rename Branch** item in a branch's menu doesn't do anything.
+1. Right-click a branch in **Branches** and click **Rename Branch**.
+2. Enter the new name, and click **Save**.
+
+Renaming a branch changes its full name, and the full names of the branches under it. Renaming `feature` to `forest` turns `main/feature` into `main/forest`, and `main/feature/experiment` into `main/forest/experiment`. No two children of a branch can have the same name.
+
+A renamed branch stays a destination branch of the same [lock rules](../admin/lock-rules.md#branches). Their excluded branches are matched by full name, though, so renaming can change which branches they exclude.
+
+## Delete a branch
+
+Right-click a branch in **Branches**, click **Delete Branch**, then click **Delete**. A branch can only be deleted when:
+
+- your workspace isn't on it,
+- it has no commits,
+- no branch has been created from it,
+- it isn't a destination branch of any [lock rules](../admin/lock-rules.md#branches), and no files are locked on it or toward it.
+
+`main` can't be deleted. If a branch can't be deleted, the dialog says why.
+
+> [!CAUTION]
+> Deleting a branch cannot be undone.
+
+What you can rename and delete depends on your role. Usually you can rename and delete the branches you created, and admins can rename and delete anyone's.
