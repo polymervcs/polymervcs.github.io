@@ -94,6 +94,29 @@ With email set up, the server emails invites, and tells admins when there's a ne
 
 All three are needed. Giving only some of them stops the server from starting.
 
+### Send email from a Gmail account
+
+Gmail doesn't let the server sign in with your Google password. Give it an app password instead, a separate password made just for the server.
+
+1. Turn on [2-Step Verification](https://myaccount.google.com/signinoptions/twosv) for the Google account, if it isn't on already. App passwords can't be made without it.
+1. Go to [App passwords](https://myaccount.google.com/apppasswords), and sign in again if you're asked to.
+1. Type a name to remember it by, such as "PolymerVCS server", and click **Create**.
+1. Copy the 16-letter password Google shows. It's only shown once, so put it in `config.json` straight away.
+
+```json
+"smtp": {
+  "server_url": "smtp.gmail.com",
+  "username": "you@gmail.com",
+  "password": "abcdefghijklmnop"
+}
+```
+
+- Leave the spaces out of the password. Google shows it in groups of four, but they aren't part of it.
+- `username` is the whole Gmail address, and the emails come from it.
+- Changing the Google account's password removes its app passwords. Make a new one and put it in `config.json` if that happens.
+- If there's no **App passwords** page, the account can't have them. That happens when it only signs in with security keys, uses Advanced Protection, or is a Google Workspace account whose admin has turned them off.
+- Gmail limits how many emails an account sends each day, about 500 for a personal account. That's plenty for invites and update emails, but a large team invited all at once can reach it.
+
 ## File storage
 
 The server keeps file contents in its data folder unless you give it an S3-compatible bucket, such as Amazon S3, Cloudflare R2, Backblaze B2 or MinIO. Its databases stay in the data folder either way.
