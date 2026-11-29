@@ -44,6 +44,10 @@ To add a role, enter its name under **Add a role** and click **Add role**. To re
 | Download files | Download file contents. Without it, people can't create or update workspaces | ✓ |
 | Start merges | Start a merge | ✓ |
 | Merge | Commit a merge | ✓ |
+| List file locks | See the **File Locks** page, and who holds each lock | ✓ |
+| Lock files | Lock files, by hand or as they're changed | ✓ |
+| Release and remove any file lock | Release and remove anyone's file locks | |
+| Release and remove own file locks | Release and remove your own file locks | ✓ |
 | List lock rules | See the **Lock Rules** page | ✓ |
 | Edit lock rules | Add, change and delete lock rules | |
 

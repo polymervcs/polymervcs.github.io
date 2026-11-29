@@ -10,6 +10,7 @@
 - [Committing changes](user/committing-changes.md)
 - [Branches](user/branches.md)
 - [Merging](user/merging.md)
+- [Locking files](user/locking-files.md)
 - [Ignoring files](user/ignoring-files.md)
 - [Diff and merge tools](user/tools.md)
 - [Command line](user/command-line.md)

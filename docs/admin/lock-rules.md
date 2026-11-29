@@ -2,8 +2,7 @@
 
 Files like textures, models, audio and scenes can't be merged. When two people change the same one, one of them has to throw their work away. Lock rules say which files PolymerVCS should lock, so only one person can change each of them at a time.
 
-> [!NOTE]
-> File locking isn't available yet. You can set up lock rules now, but no files are locked until a later version.
+Once a rule covers a file, PolymerVCS locks it when someone changes it. See [Locking files](../user/locking-files.md) for how it works for your team.
 
 Manage them on the **Lock Rules** page of the server's web UI. Everyone with **List lock rules** can see them, and **Edit lock rules** is needed to change them. See [Roles and permissions](roles.md).
 
@@ -48,3 +47,23 @@ The presets add patterns for:
 Each rule has at least one **destination branch**, chosen from the repository's branches. Deleting a branch takes it out of the rules it's a destination of.
 
 **Excluded branches** are optional. Give each one as a full branch name, such as `main/experiment`, or with wildcards, such as `main/experiments/*` or `*/art-concepts/*`. Don't start or end them with `/`.
+
+## See and release locks
+
+The **File Locks** page of the server's web UI lists every lock, with:
+
+- **Status**: **Locked** while someone holds the lock, or **Retained** once a commit holds it, until that commit reaches the destination branch.
+- **Toward**: the lock's destination branch.
+- **Held on**: the branch the lock is held on.
+- **Held by**: who holds the lock, or last held it, and in which workspace.
+- **Since**: when the lock was taken.
+
+Everyone with **List file locks** can see the page. To free up a file, click one of the buttons in its row:
+
+- **Release** takes the lock from the person holding it. If they haven't committed the file, the lock is removed. If they have, the lock goes back to **Retained**, held by their commit.
+- **Remove** deletes the lock, even when a commit retains it. Anyone can then lock the file from its latest version on the destination branch. This cannot be undone.
+
+**Release and remove own file locks** lets people do this to their own locks, and **Release and remove any file lock** lets them do it to anyone's. See [Roles and permissions](roles.md).
+
+> [!IMPORTANT]
+> If your server was set up before file locking was added, the developer role doesn't have the file lock permissions yet. Give it **List file locks**, **Lock files** and **Release and remove own file locks** on the **Roles & Permissions** page. Without **Lock files**, the GUI client can't lock files as people change them, and only committing takes locks.

@@ -21,7 +21,8 @@ Once you're signed in, the bar at the top has links to:
 
 - **Users**, where you invite people and remove them. See [Users and invites](users.md).
 - **Roles & Permissions**, where you choose what each role can do. See [Roles and permissions](roles.md).
-- **Lock Rules**. See [Lock rules](lock-rules.md).
+- **Lock Rules**, where you choose which files are locked. See [Lock rules](lock-rules.md).
+- **File Locks**, where you see who has which files locked, and release locks. See [See and release locks](lock-rules.md#see-and-release-locks).
 
 Everyone on the server can sign in to the web UI, but the links only appear for people whose role can use them. The bar also shows who's signed in, the server's version, and when there's a newer version available.
 

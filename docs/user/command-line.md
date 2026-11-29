@@ -71,6 +71,22 @@ Moves the workspace to the latest commit of a branch, given by its full name, su
 
 Starts merging from the latest commit of a branch, given by its full name. Resolve and apply the merge in the GUI client. See [Merging](merging.md).
 
+### `pvcs lock <paths>`
+
+Locks one or more files, given by their paths in the workspace, such as `art/hero.png`. Either every file is locked or none is: if one of them can't be, it says which and why. Unlike the GUI client, `pvcs` doesn't lock files as you change them, so lock them before you start. See [Locking files](locking-files.md).
+
+```bash
+pvcs lock art/hero.png levels/forest.umap
+```
+
+### `pvcs locks`
+
+Lists the files that are locked, with who has each one, in which workspace, and the branches it's locked toward and held on. Add `--mine` to list only your locks, and `--all` to list **Retained** locks too.
+
+### `pvcs unlock <paths>`
+
+Releases the locks on one or more files. Add `--remove` to delete the locks, even where a commit retains them. See [Release a lock](locking-files.md#release-a-lock).
+
 ### `pvcs update`
 
 Checks whether there's a newer version of PolymerVCS.
@@ -81,4 +97,4 @@ Lists the commands, or shows which version you have.
 
 ## Not available yet
 
-`pvcs --help` also lists `lock` and `merge-resolve`, which don't work yet.
+`pvcs --help` also lists `merge-resolve`, which doesn't work yet.
