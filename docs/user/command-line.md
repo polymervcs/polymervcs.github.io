@@ -60,6 +60,23 @@ Lists every commit, as its ID, then `/`, then its comment.
 
 Creates a branch called `<name>` from the workspace's commit. The workspace stays where it is.
 
+### `pvcs rename-branch <branch> <new-name>`
+
+Renames a branch, given by its full name, such as `main/feature`. `<new-name>` is just the branch's own name, not a full name, so this turns `main/feature` into `main/forest`:
+
+```bash
+pvcs rename-branch main/feature forest
+```
+
+See [Rename a branch](branches.md#rename-a-branch).
+
+### `pvcs delete-branch <branch>`
+
+Deletes a branch, given by its full name. The rules are the same as in the GUI client, and if the branch can't be deleted, it says why. See [Delete a branch](branches.md#delete-a-branch).
+
+> [!CAUTION]
+> `pvcs delete-branch` doesn't ask you to confirm first, and deleting a branch cannot be undone.
+
 ### `pvcs switch <branch>`
 
 Moves the workspace to the latest commit of a branch, given by its full name, such as `main/feature`.

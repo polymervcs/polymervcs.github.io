@@ -51,3 +51,5 @@ Right-click a branch in **Branches**, click **Delete Branch**, then click **Dele
 > Deleting a branch cannot be undone.
 
 What you can rename and delete depends on your role. Usually you can rename and delete the branches you created, and admins can rename and delete anyone's.
+
+From the command line, use [`pvcs rename-branch`](command-line.md#pvcs-rename-branch-branch-new-name) and [`pvcs delete-branch`](command-line.md#pvcs-delete-branch-branch).
