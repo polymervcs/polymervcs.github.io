@@ -3,7 +3,7 @@
 ## Signing in
 
 **Sign in Failed. Please check your username and password.**\
-Check the server's URL as well as your email address and password. The URL needs its `http://` or `https://`, and its port if it has one, such as `http://vcs.example.com:3000`. If you haven't [accepted your invite](get-started.md#accept-your-invite) yet, do that first. If it still fails, check with your admin that the server is running and that your computer can reach it.
+Check the server's URL as well as your email address and password. The URL needs its `http://` or `https://`, and its port if it has one, such as `http://vcs.example.com:3000`. If you haven't [accepted your invite](get-started.md#accept-your-invite) yet, do that first. If you've forgotten your password, ask your admin to [reset it](../admin/users.md#reset-someones-password). If it still fails, check with your admin that the server is running and that your computer can reach it.
 
 **Your session for … has expired. Please sign in again.**\
 You haven't used PolymerVCS for a while. Sign in again in the GUI client.

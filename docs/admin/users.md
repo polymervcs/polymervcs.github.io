@@ -29,9 +29,18 @@ Click **Remove user** in their row, then **Remove**. They're signed out everywhe
 
 There's no way to change someone's role yet. The owner account you [created first](setup.md#create-the-admin-account) has the **admin** role, and everyone else has **developer**. To change what people can do, change what the developer role allows, which changes it for all of them. See [Roles and permissions](roles.md).
 
-## Forgotten passwords
+## Reset someone's password
 
-There's no password reset yet. Someone who has forgotten their password has to be removed and invited again. They come back as a new user, so they lose what their role only allows on their own branches and commits, such as changing their old commits' comments.
+If someone has forgotten their password, or you think it's been stolen, click **Reset password** in their row, then choose:
+
+- **Send reset link**, when they've forgotten it. They get a link to choose a new password, which works once and expires after 24 hours. Their current password keeps working until they use it.
+- **Force reset**, when you think someone else knows it. They're signed out everywhere straight away, and their password stops working. They get a link to choose a new one, which works once and expires after 7 days. Until they use it, they show as **Invited**, and **Resend invite** gets them a new link.
+
+Either way, choosing a new password signs them out everywhere else, and they keep their account, with its commits, branches and role.
+
+As with invites, the server emails the link if [email is set up](configuration.md#email). Otherwise, or if the email couldn't be sent, the page shows the link instead, for you to send them yourself.
+
+You can only reset the password of someone who has accepted their invite, and whose role can't do anything yours can't. You can't reset your own password here.
 
 ## Sign-ins
 

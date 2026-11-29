@@ -26,6 +26,7 @@ To add a role, enter its name under **Add a role** and click **Add role**. To re
 | List users | See the **Users** page | ✓ |
 | Invite users | Invite people, and resend invites | |
 | Remove users | Remove people from the server | |
+| Reset user passwords | Send people password reset links, and force resets | |
 | List permissions | See which permissions each role and person has | ✓ |
 | List roles | See the **Roles & Permissions** page | ✓ |
 | Edit roles | Add, rename and delete roles, and change their permissions | |
