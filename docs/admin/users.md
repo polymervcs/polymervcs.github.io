@@ -9,7 +9,7 @@ What you can do there depends on your role. See [Roles and permissions](roles.md
 1. Under **Invite a user**, enter their email address.
 2. Click **Send invite**.
 
-Everyone you invite gets the **developer** role.
+Everyone you invite gets the **developer** role. To give them another, [change their role](#change-someones-role), which you can do before they've accepted the invite.
 
 If [email is set up](configuration.md#email), the server emails them a link, and the page says the invite is on its way. Otherwise, or if the email couldn't be sent, the page shows the link instead. Copy it and send it to them yourself.
 
@@ -27,7 +27,9 @@ Click **Remove user** in their row, then **Remove**. They're signed out everywhe
 
 ## Change someone's role
 
-There's no way to change someone's role yet. The owner account you [created first](setup.md#create-the-admin-account) has the **admin** role, and everyone else has **developer**. To change what people can do, change what the developer role allows, which changes it for all of them. See [Roles and permissions](roles.md).
+Choose their new role from the list in the **Roles** column of their row. It's saved straight away, and they can do what the new role allows from then on. See [Roles and permissions](roles.md).
+
+You can't change your own role. The server always needs at least one admin who has accepted their invite, so the last one can't be moved to another role.
 
 ## Reset someone's password
 

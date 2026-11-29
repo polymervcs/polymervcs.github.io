@@ -21,5 +21,4 @@ If you're setting up a server for your team, [install the server](admin/install.
 
 ## Current Limitations
 
-- Changing someone's role. See [Users and invites](admin/users.md#change-someones-role).
 - HTTPS in the server itself. See [Set up the server](admin/setup.md#keep-traffic-private).

@@ -7,7 +7,7 @@ Each person on a server has one role, and a role is a set of permissions. Manage
 - **admin** has every permission, always. It can't be changed, renamed or deleted. The owner account you [created first](setup.md#create-the-admin-account) has it.
 - **developer** is the role everyone you [invite](users.md) gets. It starts out with the permissions marked below, and you can change them.
 
-You can add more roles, but they can't be given to anyone yet. See [Change someone's role](users.md#change-someones-role).
+You can add more roles, and [give them to people](users.md#change-someones-role) on the **Users** page.
 
 ## Change what a role can do
 
@@ -26,6 +26,7 @@ To add a role, enter its name under **Add a role** and click **Add role**. To re
 | List users | See the **Users** page | ✓ |
 | Invite users | Invite people, and resend invites | |
 | Remove users | Remove people from the server | |
+| Change user roles | Give people a different role, including **admin** | |
 | Reset user passwords | Send people password reset links, and force resets | |
 | List permissions | See which permissions each role and person has | ✓ |
 | List roles | See the **Roles & Permissions** page | ✓ |
