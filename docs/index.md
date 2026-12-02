@@ -21,5 +21,6 @@ If you're setting up a server for your team, [install the server](admin/install.
 
 ## Current Limitations
 
-- HTTPS in the server itself. See [Set up the server](admin/setup.md#keep-traffic-private).
+- HTTPS needs a domain name, with the server reachable from the internet on port 443. A server only reachable on a private network or VPN is reached by IP address, without HTTPS. See [HTTPS](admin/https.md).
+- Email needs HTTPS. See [Invite links and email](admin/https.md#invite-links-and-email).
 - Sending email through mail servers that only offer port 587 with STARTTLS. See [Configuration](admin/configuration.md#email).

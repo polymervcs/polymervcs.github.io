@@ -15,7 +15,7 @@ Back up the server first. See [Data and backups](data.md#back-up-the-server). Th
 
 - **Debian, Ubuntu and Linux Mint**, **Fedora and openSUSE**: install the new package with `apt` or `dnf` as before. The service restarts with the new version.
 - **Arch Linux**: install the new package with `pacman -U`, then restart the service with `sudo systemctl try-restart polymervcs-server`.
-- **macOS** and **Windows**: run the new installer. It stops the server, replaces it, and starts it again.
+- **macOS** and **Windows**: run the new installer. It stops the server, replaces it, and starts it again. On macOS, the installer also replaces the server's launchd plist, so if you've [turned on HTTPS](https.md#macos), set `LETS_ENCRYPT_PRODUCTION` in it again.
 - **Docker**: pull the new image, and recreate the container with the same volume:
 
   ```bash
@@ -29,7 +29,7 @@ Have your team update their GUI clients and `pvcs` too. While PolymerVCS is in a
 
 ## Logs
 
-The server logs what it's doing, including why it ignored a change to `config.json`, and emails it couldn't send.
+The server logs what it's doing, including why it couldn't start with the settings in `config.json`, how getting and renewing its [HTTPS](https.md) certificate went, and emails it couldn't send.
 
 | Installed with | Logs |
 | --- | --- |

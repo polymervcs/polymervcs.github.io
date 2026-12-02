@@ -12,8 +12,8 @@ Run the commands that work on a workspace from the workspace's top folder, the o
 ## Get started
 
 ```bash
-pvcs signin http://vcs.example.com:3000 you@example.com 'your password'
-pvcs create-workspace http://vcs.example.com:3000 my-game
+pvcs signin vcs.example.com you@example.com 'your password'
+pvcs create-workspace vcs.example.com my-game
 cd my-game
 ```
 
@@ -21,7 +21,7 @@ cd my-game
 
 ### `pvcs signin <server-url> <email> <password>`
 
-Signs in to a server. The password is part of the command, so your shell may save it in its history. To avoid that, sign in with the GUI client instead.
+Signs in to a server, given by its address, such as `vcs.example.com` or `192.168.1.20:3000`. See [Sign in to the GUI client](get-started.md#sign-in-to-the-gui-client). The password is part of the command, so your shell may save it in its history. To avoid that, sign in with the GUI client instead.
 
 ### `pvcs signout`
 

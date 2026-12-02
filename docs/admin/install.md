@@ -4,6 +4,8 @@ PolymerVCS Server runs on Linux, macOS and Windows, or in Docker. The installers
 
 Once it's installed, the server listens on port 3000, on every network interface. Then [set it up](setup.md) straight away, as whoever opens its web UI first becomes its admin.
 
+The firewall steps below open port 3000, for a server reached by IP address. To [use HTTPS](https.md), open TCP and UDP port 443 as well. See [Open the firewall](https.md#open-the-firewall).
+
 ## Debian, Ubuntu and Linux Mint
 
 Download and install:
@@ -93,15 +95,21 @@ The server runs as the **polymervcs-server** Windows service, as the Local Servi
 
 ## Docker
 
-The image is `ghcr.io/polymervcs/polymervcs`. The server keeps its data in `/root/.pvcs-server` in the container, so keep that in a volume, or it's lost along with the container:
+The image is `ghcr.io/polymervcs/polymervcs`. The server keeps its data in `/root/.pvcs-server` in the container, so keep that in a volume, or it's lost along with the container.
+
+With [HTTPS](https.md), publish TCP and UDP port 443, and set `TLS_DOMAIN` to the server's domain name:
 
 ```bash
 docker run -d --name polymervcs --restart unless-stopped \
-  -p 3000:3000 \
+  -p 443:443 -p 443:443/udp -p 80:80 \
   -v polymervcs-data:/root/.pvcs-server \
-  -e BASE_URL=http://vcs.example.com \
+  -e TLS_DOMAIN=vcs.example.com \
+  -e PORT=80 \
+  -e LETS_ENCRYPT_PRODUCTION=1 \
   ghcr.io/polymervcs/polymervcs:latest
 ```
+
+Leave out `LETS_ENCRYPT_PRODUCTION` the first time, to do a trial run. See [Turn on HTTPS](https.md#turn-on-https). Port 80 only redirects browsers to HTTPS, so you can leave out `-p 80:80` and `PORT`.
 
 Or with Docker Compose:
 
@@ -111,9 +119,13 @@ services:
     image: ghcr.io/polymervcs/polymervcs:latest
     restart: unless-stopped
     ports:
-      - "3000:3000"
+      - "443:443"
+      - "443:443/udp"
+      - "80:80"
     environment:
-      BASE_URL: http://vcs.example.com
+      TLS_DOMAIN: vcs.example.com
+      PORT: 80
+      LETS_ENCRYPT_PRODUCTION: 1
     volumes:
       - polymervcs-data:/root/.pvcs-server
 
@@ -121,9 +133,19 @@ volumes:
   polymervcs-data:
 ```
 
-Set `BASE_URL` to the address people reach the server at, without the port. Other settings can be given as environment variables too. See [Configuration](configuration.md).
+Without HTTPS, publish port 3000, and set `BASE_URL` to the server's IP address, without the port:
 
-Keep the container's port and the published port the same, such as `3000:3000`. Invite links use the server's own port, so with `8080:3000`, for example, they'd point at the wrong one. To use another port, set `PORT` as well, such as `-e PORT=8080 -p 8080:8080`.
+```bash
+docker run -d --name polymervcs --restart unless-stopped \
+  -p 3000:3000 \
+  -v polymervcs-data:/root/.pvcs-server \
+  -e BASE_URL=http://192.168.1.20 \
+  ghcr.io/polymervcs/polymervcs:latest
+```
+
+Other settings can be given as environment variables too. See [Configuration](configuration.md).
+
+Without HTTPS, keep the container's port and the published port the same, such as `3000:3000`. Invite links use the server's own port, so with `8080:3000`, for example, they'd point at the wrong one. To use another port, set `PORT` as well, such as `-e PORT=8080 -p 8080:8080`.
 
 ## Run it by hand
 
@@ -134,5 +156,7 @@ The server is one program, `pvcsserver` (`pvcsserver.exe` on Windows), with a `p
 | Linux packages | `/usr/lib/polymervcs-server/pvcsserver` |
 | macOS | `/usr/local/lib/polymervcs-server/pvcsserver` |
 | Windows | `C:\Program Files\PolymerVCS Server\pvcsserver.exe` |
+
+On Linux, only root can listen on ports below 1024, such as the 443 that [HTTPS](https.md) needs. To let the server do that as your own user, run `sudo setcap cap_net_bind_service=+ep` on the program. The installed service already can.
 
 Stop the service before running the server by hand. Both would use the same port, and they'd each have their own data folder, as they run as different users.

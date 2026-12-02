@@ -3,7 +3,13 @@
 ## Signing in
 
 **Sign in Failed. Please check your username and password.**\
-Check the server's URL as well as your email address and password. The URL needs its `http://` or `https://`, and its port if it has one, such as `http://vcs.example.com:3000`. If you haven't [accepted your invite](get-started.md#accept-your-invite) yet, do that first. If you've forgotten your password, ask your admin to [reset it](../admin/users.md#reset-someones-password). If it still fails, check with your admin that the server is running and that your computer can reach it.
+Check the server's address as well as your email address and password. A server with a domain name, such as `vcs.example.com`, needs no port. One reached by IP address needs its port, such as `192.168.1.20:3000`. If you haven't [accepted your invite](get-started.md#accept-your-invite) yet, do that first. If you've forgotten your password, ask your admin to [reset it](../admin/users.md#reset-someones-password). If it still fails, check with your admin that the server is running and that your computer can reach it.
+
+**Enter a domain name, or an IP address for a server without TLS**, **… isn't a server address**\
+The server's address isn't in a form PolymerVCS understands. Enter a domain name, such as `vcs.example.com`, or an IP address and port, such as `192.168.1.20:3000`, without anything after it.
+
+**I can't reach a server by its name.**\
+PolymerVCS only reaches a server by name over HTTPS. If your server doesn't have [HTTPS](../admin/https.md), use its IP address and port instead. If it does, check with your admin that UDP port 443 is open, as PolymerVCS connects over HTTP/3.
 
 **Your session for … has expired. Please sign in again.**\
 You haven't used PolymerVCS for a while. Sign in again in the GUI client.

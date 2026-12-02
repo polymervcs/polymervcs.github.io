@@ -11,6 +11,7 @@ Everything the server keeps is in its data folder, `.pvcs-server`. Where that is
 | `blobs/` | The contents of every file version, split into chunks, unless the server [stores them in S3](configuration.md#file-storage). |
 | `auth/auth.db` | People's accounts, roles, permissions, invites and sign-ins. |
 | `auth/auth.secret` | The key the server signs sign-ins with. Anyone who has it could sign in as anyone, so keep it private. |
+| `cert/` | The server's [HTTPS](https.md) certificate and Let's Encrypt account, when HTTPS is on. Keep it private. |
 
 ## Back up the server
 

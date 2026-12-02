@@ -15,6 +15,8 @@ The server creates it the first time it starts:
 ```json
 {
   "port": 3000,
+  "tls_domain": null,
+  "tls_port": 443,
   "login_type": "SelfManaged",
   "base_url": "http://localhost/",
   "smtp": null,
@@ -24,11 +26,18 @@ The server creates it the first time it starts:
 
 The file can hold email and storage passwords, so on Linux and macOS, only the server's own user can read it. Edit it as an administrator, such as with `sudo nano`.
 
-## Changes apply straight away
+## Apply changes
 
-The server watches `config.json`. When the file changes, the server checks the new settings, then restarts itself with them, without its service restarting. Anything it was in the middle of, such as an upload, is cut off.
+The server reads `config.json` when it starts, so restart it after changing the file:
 
-If the new settings don't work, such as a file that isn't valid JSON, or a port that's already in use, the server logs why and keeps running with the old settings. Check the [logs](maintenance.md#logs) after a change.
+| Installed with | Restart |
+| --- | --- |
+| Linux packages | `sudo systemctl restart polymervcs-server` |
+| macOS | `sudo launchctl kickstart -k system/com.polymervcs.server` |
+| Windows | `Restart-Service polymervcs-server`, in PowerShell as an administrator |
+| Docker | `docker restart polymervcs` |
+
+If the new settings don't work, such as a file that isn't valid JSON, or a domain name in `base_url` without HTTPS, the server logs why and stops. The service keeps trying to start it again until you fix the file. Check the [logs](maintenance.md#logs) after a change.
 
 ## Environment variables and command-line options
 
@@ -44,14 +53,20 @@ sudo systemctl edit polymervcs-server
 
 ```ini
 [Service]
-Environment=BASE_URL=http://vcs.example.com
+Environment=TLS_DOMAIN=vcs.example.com
 ```
+
+Then restart the server, as in [Apply changes](#apply-changes).
+
+`LETS_ENCRYPT_PRODUCTION` is the one setting that's only an environment variable. It isn't saved to `config.json`. See [Turn on HTTPS](https.md#turn-on-https).
 
 ## Settings
 
 | Setting | Environment variable | Option | Default |
 | --- | --- | --- | --- |
 | `port` | `PORT` | `--port` | `3000` |
+| `tls_domain` | `TLS_DOMAIN` | `--tls-domain` | |
+| `tls_port` | `TLS_PORT` | `--tls-port` | `443` |
 | `base_url` | `BASE_URL` | `--base-url` | `http://localhost/` |
 | `login_type` | `LOGIN_TYPE` | `--login-type` | `SelfManaged` |
 | `smtp.server_url` | `SMTP_SERVER_URL` | `--smtp-server-url` | |
@@ -66,11 +81,25 @@ Environment=BASE_URL=http://vcs.example.com
 
 ### `port`
 
-The TCP port the server listens on, on every network interface. People include it in the server's URL, such as `http://vcs.example.com:3000`.
+The TCP port the server listens on for plain HTTP, on every network interface.
+
+Without HTTPS, people include it in the server's address, such as `192.168.1.20:3000`. With HTTPS, it only redirects to HTTPS. See [Ports](https.md#ports).
+
+### `tls_domain`
+
+The domain name to serve HTTPS for, such as `vcs.example.com`. Setting it turns HTTPS on, with a certificate from Let's Encrypt. See [HTTPS](https.md).
+
+### `tls_port`
+
+The port the server serves HTTPS and HTTP/3 on, when `tls_domain` is set. Leave it at `443` unless something forwards port 443 to another one. See [Ports](https.md#ports).
 
 ### `base_url`
 
-The address people reach the server at, such as `http://vcs.example.com`. Invite links, and the update emails sent to admins, are made from it. The server always adds its own `port` to it, so leave the port out. One given here is ignored.
+The address people reach the server at, when it doesn't have HTTPS. Invite links, and the update emails sent to admins, are made from it.
+
+Without HTTPS, it has to be the server's IP address, such as `http://192.168.1.20`. The server always adds its own `port` to it, so leave the port out. One given here is ignored. A domain name here stops the server from starting unless `tls_domain` is set, as domain names are only served over HTTPS.
+
+With HTTPS, links are made from `tls_domain` instead, and `base_url` isn't used.
 
 ### `login_type`
 
@@ -78,7 +107,9 @@ How people sign in. The only choice so far is `SelfManaged` (`self-managed` as a
 
 ## Email
 
-With email set up, the server emails invites, and tells admins when there's a new version. Without it, nothing is emailed, and you send each invite link yourself.
+With email set up, the server emails invites and password reset links, and tells admins when there's a new version. Without it, nothing is emailed, and you send each link yourself.
+
+The server only sends email when it has [HTTPS](https.md). Without HTTPS, it ignores these settings, and logs that no emails will be sent.
 
 ```json
 "smtp": {

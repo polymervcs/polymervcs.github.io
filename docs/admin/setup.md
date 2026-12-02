@@ -2,7 +2,9 @@
 
 ## Create the admin account
 
-As soon as the server is [installed](install.md), open its web UI in a browser, at `http://<server>:3000`, such as `http://vcs.example.com:3000`. On the computer the server runs on, that's `http://localhost:3000`.
+As soon as the server is [installed](install.md), open its web UI in a browser, at `http://<server's IP address>:3000`, such as `http://192.168.1.20:3000`. On the computer the server runs on, that's `http://localhost:3000`.
+
+Until you [turn on HTTPS](https.md), the server can only be reached by IP address. A name such as `http://vcs.example.com:3000` doesn't work yet.
 
 A new server opens on **Welcome to PolymerVCS**:
 
@@ -28,13 +30,11 @@ Everyone on the server can sign in to the web UI, but the links only appear for 
 
 ## Next steps
 
-1. Set `base_url` in the server's [configuration](configuration.md) to the address your team reaches the server at, such as `http://vcs.example.com`. Invite links are made from it, and until it's set, they point at `localhost`.
-2. To have invites emailed, [set up email](configuration.md#email). Without it, you copy each invite link and send it yourself.
+1. Decide how your team will reach the server:
+   - **By domain name, with HTTPS**, such as `vcs.example.com`. [Turn on HTTPS](https.md). This needs the server to be reachable from the internet on port 443.
+   - **By IP address, without HTTPS**, such as `192.168.1.20:3000`. Set `base_url` in the server's [configuration](configuration.md#base_url) to its IP address, such as `http://192.168.1.20`. Invite links are made from it, and until it's set, they point at `localhost`. Only do this on a network you trust, as nothing sent to the server is encrypted.
+
+   Do this before your team creates workspaces, as each workspace remembers the address it was created with.
+2. To have invites emailed, [set up email](configuration.md#email). This needs HTTPS. Without it, you copy each invite link and send it yourself.
 3. [Invite your team](users.md).
-4. Send them the server's URL, such as `http://vcs.example.com:3000`, and point them to [Install the GUI client](../user/install.md) and [Get started](../user/get-started.md).
-
-## Keep traffic private
-
-The server only speaks plain HTTP. Everything sent to it, including passwords, crosses the network unencrypted, so only run it on a network you trust, such as an office network or a VPN.
-
-To use HTTPS, put a reverse proxy that handles HTTPS, such as Caddy or nginx, in front of the server, and have people use its `https://` address. Invite links still use the server's own port, though. If the proxy is on another port, such as 443 while the server is on 3000, emailed invites would have the wrong link in them. Leave email off, and correct the port in each invite link before you send it.
+4. Send them the server's address, such as `vcs.example.com` or `192.168.1.20:3000`, and point them to [Install the GUI client](../user/install.md) and [Get started](../user/get-started.md).

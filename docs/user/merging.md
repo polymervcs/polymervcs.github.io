@@ -25,7 +25,7 @@ To resolve conflicts, select them, right-click, and choose one of:
 - **Keep workspace changes**, to keep your branch's version.
 - **Merge in external tool**, to combine the two in your merge tool. It opens with your version, the incoming version, and the version both started from. The conflict is resolved once you save the merged file and close the tool. If you close it without saving, the conflict stays unresolved. Choose a merge tool in [Settings](tools.md) first.
 
-A resolved conflict is written to your workspace straight away, and listed in the **Pending Changes** tab under **Merged changed items**, **Merged added items** or **Merged deleted items**. To change your mind about one, right-click it there and click **Undo resolution**.
+A resolved conflict is written to your workspace straight away, and listed in the **Pending Changes** tab under **Merged changed items**, **Merged added items** or **Merged deleted items**. To see what you've changed in one since resolving it, right-click it there and click **Diff to merge resolution**. To change your mind about one, right-click it there and click **Undo resolution**.
 
 ## Apply and commit the merge
 

@@ -20,6 +20,7 @@
 
 - [Install the server](admin/install.md)
 - [Set up the server](admin/setup.md)
+- [HTTPS](admin/https.md)
 - [Configuration](admin/configuration.md)
 - [Users and invites](admin/users.md)
 - [Roles and permissions](admin/roles.md)

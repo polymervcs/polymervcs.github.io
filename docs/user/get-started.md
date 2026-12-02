@@ -3,7 +3,7 @@
 To start, you need:
 
 - the PolymerVCS GUI client, [installed](install.md),
-- your server's URL, such as `http://vcs.example.com:3000`,
+- your server's address, such as `vcs.example.com`, or an IP address and port such as `192.168.1.20:3000`,
 - an invite to the server, from whoever runs it.
 
 ## Accept your invite
@@ -21,7 +21,7 @@ The link only works once, and it expires 7 days after it was sent. If it's expir
 ## Sign in to the GUI client
 
 1. Open PolymerVCS.
-2. Enter the server's URL. Include `http://` or `https://`, and the port if there is one. Ex: `http://vcs.example.com:3000`.
+2. Enter the server's address, exactly as your admin gave it to you: a domain name such as `vcs.example.com`, or an IP address and port such as `192.168.1.20:3000`. You don't need `http://` or `https://`, as PolymerVCS works out which to use.
 3. Enter your email address and password, then click **Submit**.
 
 The GUI client keeps you signed in. If you haven't used it for about a day, it asks you to sign in again.
@@ -41,7 +41,7 @@ PolymerVCS creates the given folder, downloads the repository database, populate
 
 The home screen lists your recent workspaces on this server. Click one to open it. To open a workspace that isn't listed, click **Open Workspace** and choose its folder.
 
-The sign-in screen lists your recent workspaces too, with their servers. Click one to fill in its server's URL, and it opens once you've signed in.
+The sign-in screen lists your recent workspaces too, with their servers. Click one to fill in its server's address, and it opens once you've signed in.
 
 ## Find your way around
 
