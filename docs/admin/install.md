@@ -105,11 +105,15 @@ docker run -d --name polymervcs --restart unless-stopped \
   -v polymervcs-data:/root/.pvcs-server \
   -e TLS_DOMAIN=vcs.example.com \
   -e PORT=80 \
-  -e LETS_ENCRYPT=Production \
+  -e TLS_TYPE=LetsEncryptProduction \
   ghcr.io/polymervcs/polymervcs:latest
 ```
 
-Leave out `LETS_ENCRYPT` the first time, to do a trial run. See [Turn on HTTPS](https.md#turn-on-https). Port 80 only redirects browsers to HTTPS, so you can leave out `-p 80:80` and `PORT`.
+Leave out `TLS_TYPE` the first time, to do a trial run. See [Use a certificate from Let's Encrypt](https.md#use-a-certificate-from-lets-encrypt). Port 80 only redirects browsers to HTTPS, so you can leave out `-p 80:80` and `PORT`.
+
+To use your own certificate instead, set `TLS_TYPE` to `Custom`, and mount the folder that holds it as `/root/.pvcs-server/cert`. See [Put the files in place](https.md#put-the-files-in-place).
+
+Rootless Docker and Podman can't publish port 443 until you let them. See [Rootless Docker and Podman](https.md#rootless-docker-and-podman).
 
 Or with Docker Compose:
 
@@ -125,7 +129,7 @@ services:
     environment:
       TLS_DOMAIN: vcs.example.com
       PORT: 80
-      LETS_ENCRYPT: Production
+      TLS_TYPE: LetsEncryptProduction
     volumes:
       - polymervcs-data:/root/.pvcs-server
 
@@ -157,6 +161,6 @@ The server is one program, `pvcsserver` (`pvcsserver.exe` on Windows), with a `p
 | macOS | `/usr/local/lib/polymervcs-server/pvcsserver` |
 | Windows | `C:\Program Files\PolymerVCS Server\pvcsserver.exe` |
 
-On Linux, only root can listen on ports below 1024, such as the 443 that [HTTPS](https.md) needs. To let the server do that as your own user, run `sudo setcap cap_net_bind_service=+ep` on the program. The installed service already can.
+On Linux, only root can listen on ports below 1024, such as the 443 that [HTTPS](https.md) needs. To let the server do that as your own user, run `sudo setcap cap_net_bind_service=+ep` on the program, and again after each update. The installed service already can. See [Run by hand on Linux](https.md#run-by-hand-on-linux). macOS and Windows let any user listen on port 443.
 
 Stop the service before running the server by hand. Both would use the same port, and they'd each have their own data folder, as they run as different users.

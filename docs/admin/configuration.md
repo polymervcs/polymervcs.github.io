@@ -17,7 +17,7 @@ The server creates it the first time it starts:
   "port": 3000,
   "tls_domain": null,
   "tls_port": 443,
-  "lets_encrypt": "Staging",
+  "tls_type": "LetsEncryptStaging",
   "login_type": "SelfManaged",
   "base_url": "http://localhost/",
   "smtp": null,
@@ -66,7 +66,7 @@ Then restart the server, as in [Apply changes](#apply-changes).
 | `port` | `PORT` | `--port` | `3000` |
 | `tls_domain` | `TLS_DOMAIN` | `--tls-domain` | |
 | `tls_port` | `TLS_PORT` | `--tls-port` | `443` |
-| `lets_encrypt` | `LETS_ENCRYPT` | `--lets-encrypt` | `Staging` |
+| `tls_type` | `TLS_TYPE` | `--tls-type` | `LetsEncryptStaging` |
 | `base_url` | `BASE_URL` | `--base-url` | `http://localhost/` |
 | `login_type` | `LOGIN_TYPE` | `--login-type` | `SelfManaged` |
 | `smtp.server_url` | `SMTP_SERVER_URL` | `--smtp-server-url` | |
@@ -87,20 +87,21 @@ Without HTTPS, people include it in the server's address, such as `192.168.1.20:
 
 ### `tls_domain`
 
-The domain name to serve HTTPS for, such as `vcs.example.com`. Setting it turns HTTPS on, with a certificate from Let's Encrypt. See [HTTPS](https.md).
+The domain name to serve HTTPS for, such as `vcs.example.com`. Setting it turns HTTPS on, with a certificate from Let's Encrypt or your own, as [`tls_type`](#tls_type) says. See [HTTPS](https.md).
 
 ### `tls_port`
 
-The port the server serves HTTPS and HTTP/3 on, when `tls_domain` is set. Leave it at `443` unless something forwards port 443 to another one. See [Ports](https.md#ports).
+The port the server serves HTTPS and HTTP/3 on, when `tls_domain` is set. Leave it at `443` unless something forwards port 443 to another one. See [When the server can't listen on port 443](https.md#when-the-server-cant-listen-on-port-443).
 
-### `lets_encrypt`
+### `tls_type`
 
-Which Let's Encrypt service the certificate for `tls_domain` comes from:
+Where the certificate for `tls_domain` comes from:
 
-- `Staging` (`staging` as an option) only does a trial run: the server checks that it can get a certificate, logs whether it could, and stops. It's the default.
-- `Production` (`production` as an option) gets the real certificate, and serves HTTPS with it.
+- `LetsEncryptStaging` (`lets-encrypt-staging` as an option) only does a trial run with Let's Encrypt: the server checks that it can get a certificate, logs whether it could, and stops. It's the default. See [Use a certificate from Let's Encrypt](https.md#use-a-certificate-from-lets-encrypt).
+- `LetsEncryptProduction` (`lets-encrypt-production` as an option) gets a real certificate from Let's Encrypt, keeps it renewed, and serves HTTPS with it.
+- `Custom` (`custom` as an option) serves your own certificate, from `<tls_domain>.crt` and `<tls_domain>.key` in the `cert` folder in the server's data folder. See [Use your own certificate](https.md#use-your-own-certificate).
 
-See [Turn on HTTPS](https.md#turn-on-https). It has no effect without `tls_domain`.
+It has no effect without `tls_domain`.
 
 ### `base_url`
 

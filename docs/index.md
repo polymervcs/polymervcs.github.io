@@ -21,6 +21,7 @@ If you're setting up a server for your team, [install the server](admin/install.
 
 ## Current Limitations
 
-- HTTPS needs a domain name, with the server reachable from the internet on port 443. A server only reachable on a private network or VPN is reached by IP address, without HTTPS. See [HTTPS](admin/https.md).
+- HTTPS needs a domain name, and is only served to clients on port 443. A certificate from Let's Encrypt also needs the server to be reachable from the internet. A server only reachable on a private network or VPN needs [its own certificate](admin/https.md#use-your-own-certificate) for HTTPS.
+- Your own certificate isn't reloaded when you renew it. Restart the server afterwards. See [Renew it](admin/https.md#renew-it).
 - Email needs HTTPS. See [Invite links and email](admin/https.md#invite-links-and-email).
 - Sending email through mail servers that only offer port 587 with STARTTLS. See [Configuration](admin/configuration.md#email).

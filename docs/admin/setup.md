@@ -31,7 +31,7 @@ Everyone on the server can sign in to the web UI, but the links only appear for 
 ## Next steps
 
 1. Decide how your team will reach the server:
-   - **By domain name, with HTTPS**, such as `vcs.example.com`. [Turn on HTTPS](https.md). This needs the server to be reachable from the internet on port 443.
+   - **By domain name, with HTTPS**, such as `vcs.example.com`. [Turn on HTTPS](https.md). With a certificate from Let's Encrypt, this needs the server to be reachable from the internet on port 443. With your own, it only needs to be reachable by your team.
    - **By IP address, without HTTPS**, such as `192.168.1.20:3000`. Set `base_url` in the server's [configuration](configuration.md#base_url) to its IP address, such as `http://192.168.1.20`. Invite links are made from it, and until it's set, they point at `localhost`. Only do this on a network you trust, as nothing sent to the server is encrypted.
 
    Do this before your team creates workspaces, as each workspace remembers the address it was created with.
