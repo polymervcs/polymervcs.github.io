@@ -111,7 +111,9 @@ docker run -d --name polymervcs --restart unless-stopped \
 
 Leave out `TLS_TYPE` the first time, to do a trial run. See [Use a certificate from Let's Encrypt](https.md#use-a-certificate-from-lets-encrypt). Port 80 only redirects browsers to HTTPS, so you can leave out `-p 80:80` and `PORT`.
 
-To use your own certificate instead, set `TLS_TYPE` to `Custom`, and mount the folder that holds it as `/root/.pvcs-server/cert`. See [Put the files in place](https.md#put-the-files-in-place).
+To get the certificate from [Cert Warden](https.md#use-a-certificate-from-cert-warden) instead, set `TLS_TYPE` to `CertWarden`, along with `CERT_WARDEN_URL`, `CERT_WARDEN_CERT_API_KEY` and `CERT_WARDEN_KEY_API_KEY`. See [Run Cert Warden alongside the server with Docker Compose](https.md#run-cert-warden-alongside-the-server-with-docker-compose) for a Docker Compose file with both.
+
+To use your own certificate, set `TLS_TYPE` to `Custom`, and mount the folder that holds it as `/root/.pvcs-server/cert`. See [Put the files in place](https.md#put-the-files-in-place).
 
 Rootless Docker and Podman can't publish port 443 until you let them. See [Rootless Docker and Podman](https.md#rootless-docker-and-podman).
 

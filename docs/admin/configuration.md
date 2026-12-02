@@ -18,6 +18,7 @@ The server creates it the first time it starts:
   "tls_domain": null,
   "tls_port": 443,
   "tls_type": "LetsEncryptStaging",
+  "cert_warden": null,
   "login_type": "SelfManaged",
   "base_url": "http://localhost/",
   "smtp": null,
@@ -25,7 +26,7 @@ The server creates it the first time it starts:
 }
 ```
 
-The file can hold email and storage passwords, so on Linux and macOS, only the server's own user can read it. Edit it as an administrator, such as with `sudo nano`.
+The file can hold email and storage passwords, and Cert Warden's API keys, so on Linux and macOS, only the server's own user can read it. Edit it as an administrator, such as with `sudo nano`.
 
 ## Apply changes
 
@@ -67,6 +68,10 @@ Then restart the server, as in [Apply changes](#apply-changes).
 | `tls_domain` | `TLS_DOMAIN` | `--tls-domain` | |
 | `tls_port` | `TLS_PORT` | `--tls-port` | `443` |
 | `tls_type` | `TLS_TYPE` | `--tls-type` | `LetsEncryptStaging` |
+| `cert_warden.url` | `CERT_WARDEN_URL` | `--cert-warden-url` | |
+| `cert_warden.cert_name` | `CERT_WARDEN_CERT_NAME` | `--cert-warden-cert-name` | `tls_domain` |
+| `cert_warden.cert_api_key` | `CERT_WARDEN_CERT_API_KEY` | `--cert-warden-cert-api-key` | |
+| `cert_warden.key_api_key` | `CERT_WARDEN_KEY_API_KEY` | `--cert-warden-key-api-key` | |
 | `base_url` | `BASE_URL` | `--base-url` | `http://localhost/` |
 | `login_type` | `LOGIN_TYPE` | `--login-type` | `SelfManaged` |
 | `smtp.server_url` | `SMTP_SERVER_URL` | `--smtp-server-url` | |
@@ -99,9 +104,30 @@ Where the certificate for `tls_domain` comes from:
 
 - `LetsEncryptStaging` (`lets-encrypt-staging` as an option) only does a trial run with Let's Encrypt: the server checks that it can get a certificate, logs whether it could, and stops. It's the default. See [Use a certificate from Let's Encrypt](https.md#use-a-certificate-from-lets-encrypt).
 - `LetsEncryptProduction` (`lets-encrypt-production` as an option) gets a real certificate from Let's Encrypt, keeps it renewed, and serves HTTPS with it.
+- `CertWarden` (`cert-warden` as an option) downloads the certificate from a Cert Warden server, set up with the [Cert Warden settings](#cert-warden), and serves each renewed one as soon as Cert Warden has it. See [Use a certificate from Cert Warden](https.md#use-a-certificate-from-cert-warden).
 - `Custom` (`custom` as an option) serves your own certificate, from `<tls_domain>.crt` and `<tls_domain>.key` in the `cert` folder in the server's data folder. See [Use your own certificate](https.md#use-your-own-certificate).
 
 It has no effect without `tls_domain`.
+
+### Cert Warden
+
+Where the server downloads its certificate from, when [`tls_type`](#tls_type) is `CertWarden`. See [Use a certificate from Cert Warden](https.md#use-a-certificate-from-cert-warden).
+
+```json
+"cert_warden": {
+  "url": "https://certwarden.example.com:4055",
+  "cert_name": null,
+  "cert_api_key": "the certificate's API key",
+  "key_api_key": "the private key's API key"
+}
+```
+
+- `url` is where Cert Warden is reached, with its port, such as `https://certwarden.example.com:4055`. Use its HTTPS port, as the private key is downloaded from it. With an `http://` URL, the server warns about it each time it starts.
+- `cert_name` is the certificate's name in Cert Warden. Leave it out, or `null`, when the name is the same as `tls_domain`.
+- `cert_api_key` is the certificate's API key in Cert Warden.
+- `key_api_key` is the API key of the certificate's private key in Cert Warden.
+
+`url` and both API keys are all needed. Giving only some of them stops the server from starting, and so does setting `tls_type` to `CertWarden` without them. They have no effect with any other `tls_type`.
 
 ### `base_url`
 

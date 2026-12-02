@@ -1,6 +1,6 @@
 # HTTPS
 
-The server can serve HTTPS, with a certificate that it gets from [Let's Encrypt](https://letsencrypt.org) and renews itself, or with a certificate of your own. With HTTPS:
+The server can serve HTTPS, with a certificate that it gets from [Let's Encrypt](https://letsencrypt.org) and renews itself, one that it downloads from a [Cert Warden](https://www.certwarden.com) server you run, or one of your own. With HTTPS:
 
 - everything sent to the server, including passwords, is encrypted,
 - the server can [send email](configuration.md#email),
@@ -25,23 +25,23 @@ PolymerVCS clients work this out from the address, so people don't need to type 
 
 [`tls_type`](configuration.md#tls_type) in the server's configuration decides:
 
-| | Let's Encrypt | Your own certificate |
-| --- | --- | --- |
-| `tls_type` | `LetsEncryptStaging` for a trial run, then `LetsEncryptProduction` | `Custom` |
-| Reachable from the internet | Needed, on TCP port 443 | Not needed |
-| Getting and renewing the certificate | The server does it | You do, then restart the server |
+| | Let's Encrypt | Cert Warden | Your own certificate |
+| --- | --- | --- | --- |
+| `tls_type` | `LetsEncryptStaging` for a trial run, then `LetsEncryptProduction` | `CertWarden` | `Custom` |
+| Reachable from the internet | Needed, on TCP port 443 | Not needed | Not needed |
+| Getting and renewing the certificate | The server does it | Cert Warden does it, and the server picks up each new one | You do, then restart the server |
 
-Use Let's Encrypt for a server that's on the internet. Use your own certificate for a server that people only reach over a private network or a VPN, or when your organization gives you certificates of its own.
+Use Let's Encrypt for a server that's on the internet. Use Cert Warden for a server that people only reach over a private network or a VPN, so that it still gets certificates and renews them by itself, or when you already use Cert Warden for your other servers. Use your own certificate when your organization gives you certificates of its own.
 
 ## What you need
 
-- **A domain name** that people's computers find the server at. It has to be one name, such as `vcs.example.com`, not a wildcard. With Let's Encrypt, it needs a public DNS record pointing at the server's public IP address. With your own certificate, it only has to work on the network people reach the server over, such as a VPN's own DNS.
+- **A domain name** that people's computers find the server at. It has to be one name, such as `vcs.example.com`, not a wildcard. With Let's Encrypt, it needs a public DNS record pointing at the server's public IP address. With Cert Warden or your own certificate, it only has to work on the network people reach the server over, such as a VPN's own DNS.
 - **TCP and UDP port 443, reachable by everyone who uses the server.** PolymerVCS clients connect to UDP port 443 for HTTP/3, and can't connect without it. Browsers use TCP. See [Listen on port 443](#listen-on-port-443) and [Open the firewall](#open-the-firewall).
 - **Nothing else on the computer using port 443**, such as another web server. See [Check that port 443 is free](#check-that-port-443-is-free).
 
 ## Use a certificate from Let's Encrypt
 
-Let's Encrypt connects to the server on TCP port 443 to check that the domain is yours, when it first gives you a certificate and every time it renews it. So the server has to be reachable from the internet on that port, and if it's behind a router, the router has to forward TCP and UDP port 443 to it. A server that can only be reached from a private network or a VPN can't get a certificate this way. [Use your own certificate](#use-your-own-certificate) instead.
+Let's Encrypt connects to the server on TCP port 443 to check that the domain is yours, when it first gives you a certificate and every time it renews it. So the server has to be reachable from the internet on that port, and if it's behind a router, the router has to forward TCP and UDP port 443 to it. A server that can only be reached from a private network or a VPN can't get a certificate this way. [Use Cert Warden](#use-a-certificate-from-cert-warden), or [your own certificate](#use-your-own-certificate), instead.
 
 1. Make sure the server can use port 443. See [Listen on port 443](#listen-on-port-443) and [Open the firewall](#open-the-firewall).
 2. Set [`tls_domain`](configuration.md#tls_domain) in the server's [configuration](configuration.md) to the domain name:
@@ -70,6 +70,152 @@ Then open the web UI at `https://vcs.example.com`, with no port, to check it.
 With Docker, give the settings as environment variables, `TLS_DOMAIN` and `TLS_TYPE`. Docker restarts the container after the trial run whether it worked or not, so check `docker logs polymervcs` for the result, then recreate the container with `TLS_TYPE=LetsEncryptProduction`. See [Docker](install.md#docker).
 
 The certificate, and the Let's Encrypt account it was issued to, are kept in `cert/` in the server's [data folder](data.md). The server renews the certificate automatically before it expires. If a renewal fails, it logs why and tries again later, waiting longer after each failure. Keep `cert/` in your [backups](data.md#back-up-the-server), so a restored server doesn't need a new certificate.
+
+## Use a certificate from Cert Warden
+
+[Cert Warden](https://www.certwarden.com) is a server of its own that gets certificates from Let's Encrypt, keeps them renewed, and hands each one out to the servers that use it. With [`tls_type`](configuration.md#tls_type) set to `CertWarden`, the PolymerVCS server downloads its certificate from Cert Warden when it starts, then checks for a renewed one every hour, and serves it as soon as there is one, without a restart.
+
+Cert Warden can prove to Let's Encrypt that the domain is yours with a DNS challenge, by adding a record to the domain's DNS through your DNS provider. Then nothing has to reach Cert Warden or the PolymerVCS server from the internet, so it suits a server on a private network or a VPN. The domain itself still has to be a real, public one, such as `vcs.example.com`, so that Let's Encrypt can check its DNS, even if its DNS records only point at private addresses.
+
+The PolymerVCS server only needs to be able to reach Cert Warden. Cert Warden can run anywhere it can reach, such as on the same computer. See [Run Cert Warden alongside the server with Docker Compose](#run-cert-warden-alongside-the-server-with-docker-compose) for both together.
+
+### Get the certificate in Cert Warden
+
+See [Cert Warden's documentation](https://www.certwarden.com) for installing it and for each of these steps. In Cert Warden's web UI:
+
+1. Add an ACME account with **Let's Encrypt**, not Let's Encrypt's staging service. Certificates from the staging service aren't trusted by PolymerVCS clients or browsers.
+2. Set up a challenge provider for the domain. Cert Warden starts with an HTTP challenge for every domain, which only works if Let's Encrypt can reach Cert Warden from the internet on port 80. For a server on a private network, replace it with a DNS provider, such as Cloudflare, or any provider that acme.sh supports.
+3. Add a private key for the certificate.
+4. Add a certificate, with:
+   - its **name** set to the PolymerVCS server's domain, such as `vcs.example.com`. To give it another name, set [`cert_warden_cert_name`](configuration.md#cert-warden) to that.
+   - its **subject**, the domain it covers, set to the PolymerVCS server's domain. A wildcard certificate, such as one for `*.example.com`, works too.
+   - the private key from step 3.
+5. Order the certificate, and wait for Cert Warden to say it's valid.
+
+Each certificate and each private key in Cert Warden has its own API key, shown on its page. The PolymerVCS server needs both, the certificate's and its private key's, to download them. Anyone who has both can download the private key, so keep them as private as the key itself.
+
+Have Cert Warden serve HTTPS before the PolymerVCS server downloads from it, or the private key crosses the network unencrypted. Until Cert Warden has a certificate of its own, it only serves plain HTTP, on port 4050. Give it one by adding and ordering a certificate for its own domain, such as `certwarden.example.com`, named `serverdefault`, then restart it. It then serves HTTPS on port 4055. If you can only reach Cert Warden over plain HTTP, the server warns about it in its [logs](maintenance.md#logs) each time it starts.
+
+### Turn it on
+
+1. Make sure the server can use port 443. See [Listen on port 443](#listen-on-port-443) and [Open the firewall](#open-the-firewall).
+2. Set [`tls_domain`](configuration.md#tls_domain), [`tls_type`](configuration.md#tls_type), and the [Cert Warden settings](configuration.md#cert-warden) in the server's [configuration](configuration.md):
+
+   ```json
+   "tls_domain": "vcs.example.com",
+   "tls_type": "CertWarden",
+   "cert_warden": {
+     "url": "https://certwarden.example.com:4055",
+     "cert_name": null,
+     "cert_api_key": "the certificate's API key",
+     "key_api_key": "the private key's API key"
+   }
+   ```
+
+3. Restart the server. See [Apply changes](configuration.md#apply-changes).
+
+   There's no trial run. The server logs `Downloaded the TLS certificate for vcs.example.com from Cert Warden`, and serves HTTPS. If it can't, it logs `Failed to download the TLS certificate for vcs.example.com from Cert Warden`, with why, and stops. The service keeps trying to start it again until you fix it. Usually:
+
+   - the URL, or a port in it, is wrong, or Cert Warden isn't reachable from the server,
+   - Cert Warden's certificate isn't trusted, such as when it's one from Let's Encrypt's staging service,
+   - `401 Unauthorized`: one of the API keys is wrong, or the private key's API key is turned off in Cert Warden,
+   - `404 Not Found`: no certificate in Cert Warden has that name, or it hasn't been issued yet.
+
+Then open the web UI at `https://vcs.example.com`, with no port, to check it.
+
+With Docker, give the settings as environment variables, `TLS_TYPE=CertWarden`, `CERT_WARDEN_URL`, `CERT_WARDEN_CERT_API_KEY` and `CERT_WARDEN_KEY_API_KEY`. See [Configuration](configuration.md#environment-variables-and-command-line-options).
+
+### Renewals, and when Cert Warden is down
+
+Cert Warden renews the certificate before it expires. The server checks for it every hour, and when it's changed, logs `Received a new TLS certificate for vcs.example.com from Cert Warden` and serves it to new connections.
+
+The server keeps a copy of the certificate and its private key in `cert/vcs.example.com.certwarden.pem`, in its [data folder](data.md), which only the server's own user can read. If it can't reach Cert Warden when it starts, it serves that copy instead, and logs `Serving the stored TLS certificate for vcs.example.com until Cert Warden can be reached`. If it can't reach Cert Warden on an hourly check, it logs `Failed to check Cert Warden for a new TLS certificate`, keeps serving the certificate it has, and tries again an hour later. Clients refuse to connect once that certificate has expired, so check the [logs](maintenance.md#logs) if Cert Warden is down for long.
+
+### Run Cert Warden alongside the server with Docker Compose
+
+This runs Cert Warden and the PolymerVCS server together, on the same computer. Cert Warden's web UI is on ports 4050 and 4055, and PolymerVCS on 443 and 80. Here, the PolymerVCS server is `vcs.example.com` and Cert Warden is `certwarden.example.com`, and both names point at the computer running Docker. Put these two files in one folder.
+
+`compose.yaml`:
+
+```yaml
+services:
+  certwarden:
+    image: ghcr.io/gregtwallace/certwarden:latest
+    restart: unless-stopped
+    ports:
+      - "4050:4050" # web UI and API, over HTTP
+      - "4055:4055" # web UI and API, over HTTPS
+    volumes:
+      - ./certwarden:/app/data
+    networks:
+      default:
+        # The PolymerVCS server reaches Cert Warden by its domain directly
+        # through Docker, so that its certificate matches.
+        aliases:
+          - certwarden.example.com
+
+  polymervcs:
+    image: ghcr.io/polymervcs/polymervcs:latest
+    restart: unless-stopped
+    depends_on:
+      - certwarden
+    ports:
+      - "443:443"
+      - "443:443/udp"
+      - "80:80"
+    environment:
+      TLS_DOMAIN: vcs.example.com
+      TLS_TYPE: CertWarden
+      PORT: 80
+      CERT_WARDEN_URL: https://certwarden.example.com:4055
+      CERT_WARDEN_CERT_API_KEY: ${CERT_WARDEN_CERT_API_KEY}
+      CERT_WARDEN_KEY_API_KEY: ${CERT_WARDEN_KEY_API_KEY}
+    volumes:
+      - polymervcs-data:/root/.pvcs-server
+
+volumes:
+  polymervcs-data:
+```
+
+`.env`, which Docker Compose reads the API keys from, so they're kept out of `compose.yaml`:
+
+```ini
+CERT_WARDEN_CERT_API_KEY=
+CERT_WARDEN_KEY_API_KEY=
+```
+
+Only the folder's owner should be able to read `.env`, as the keys in it let anyone download the private key. Run `chmod 600 .env`.
+
+1. Start only Cert Warden:
+
+   ```bash
+   docker compose up -d certwarden
+   ```
+
+   It keeps its data, including its database of keys and certificates, in the `certwarden` folder next to `compose.yaml`. Keep that folder private, and back it up.
+
+2. Open `http://certwarden.example.com:4050` and sign in. Cert Warden's first sign-in is `admin`, with the password `password`. Change it straight away.
+3. Get a certificate for Cert Warden itself, named `serverdefault`, for `certwarden.example.com`, then restart it so that it serves HTTPS:
+
+   ```bash
+   docker compose restart certwarden
+   ```
+
+   Cert Warden is now at `https://certwarden.example.com:4055`, and `http://certwarden.example.com:4050` sends browsers there.
+
+4. Get a certificate for `vcs.example.com`, named `vcs.example.com`. See [Get the certificate in Cert Warden](#get-the-certificate-in-cert-warden).
+5. Copy the API keys of that certificate and of its private key into `.env`.
+6. Start the PolymerVCS server:
+
+   ```bash
+   docker compose up -d
+   ```
+
+   Then check that it got its certificate, in `docker compose logs polymervcs`, and open `https://vcs.example.com` to [set it up](setup.md).
+
+The PolymerVCS server saves the environment variables in its `config.json`, so to change an API key later, change it in `.env`, then run `docker compose up -d` again to recreate the container with it.
+
+With a DNS challenge, Cert Warden needs no ports from the internet. To use its HTTP challenge instead, Let's Encrypt has to reach it on port 80 from the internet, and its challenge server listens on port 4060. Since the PolymerVCS server uses port 80 here, change its `80:80` to another port, or leave it out along with `PORT`, publish `"80:4060"` from Cert Warden, and forward port 80 on your router to the computer.
 
 ## Use your own certificate
 
