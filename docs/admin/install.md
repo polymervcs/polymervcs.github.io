@@ -105,11 +105,11 @@ docker run -d --name polymervcs --restart unless-stopped \
   -v polymervcs-data:/root/.pvcs-server \
   -e TLS_DOMAIN=vcs.example.com \
   -e PORT=80 \
-  -e LETS_ENCRYPT_PRODUCTION=1 \
+  -e LETS_ENCRYPT=Production \
   ghcr.io/polymervcs/polymervcs:latest
 ```
 
-Leave out `LETS_ENCRYPT_PRODUCTION` the first time, to do a trial run. See [Turn on HTTPS](https.md#turn-on-https). Port 80 only redirects browsers to HTTPS, so you can leave out `-p 80:80` and `PORT`.
+Leave out `LETS_ENCRYPT` the first time, to do a trial run. See [Turn on HTTPS](https.md#turn-on-https). Port 80 only redirects browsers to HTTPS, so you can leave out `-p 80:80` and `PORT`.
 
 Or with Docker Compose:
 
@@ -125,7 +125,7 @@ services:
     environment:
       TLS_DOMAIN: vcs.example.com
       PORT: 80
-      LETS_ENCRYPT_PRODUCTION: 1
+      LETS_ENCRYPT: Production
     volumes:
       - polymervcs-data:/root/.pvcs-server
 

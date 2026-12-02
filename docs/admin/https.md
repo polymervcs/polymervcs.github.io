@@ -42,59 +42,22 @@ A server that can only be reached from a private network or a VPN can't get a ce
 
 3. Restart the server. See [Apply changes](configuration.md#apply-changes).
 
-   The first time, the server does a trial run with Let's Encrypt's *staging* service, then stops. Let's Encrypt only allows a few failed attempts an hour with its real service, so this checks that everything is set up without using them up. Look in the [logs](maintenance.md#logs) for:
+   While [`lets_encrypt`](configuration.md#lets_encrypt) is `Staging`, as it is to begin with, the server does a trial run with Let's Encrypt's staging service, then stops. Let's Encrypt only allows a few failed attempts an hour with its real service, so this checks that everything is set up without using them up. Look in the [logs](maintenance.md#logs) for:
 
    - `Received staging TLS certificate for vcs.example.com, exiting` when it worked. The server stays stopped.
    - `Failed to get a staging TLS certificate for vcs.example.com, exiting`, followed by why, when it didn't. The service starts the server again a few seconds later to retry, until you stop it. Usually the DNS record doesn't point at the server yet, or port 443 isn't reachable from the internet.
 
-4. Once the trial run works, set the environment variable `LETS_ENCRYPT_PRODUCTION` to `1`, as below for how you installed the server, and start the server again. It gets its real certificate, logs `Received a new TLS certificate for vcs.example.com`, and serves HTTPS.
+4. Once the trial run works, set `lets_encrypt` to `Production`, and start the server again:
+
+   ```json
+   "lets_encrypt": "Production"
+   ```
+
+   It gets its real certificate, logs `Received a new TLS certificate for vcs.example.com`, and serves HTTPS.
 
 Then open the web UI at `https://vcs.example.com`, with no port, to check it.
 
-### Linux
-
-```bash
-sudo systemctl edit polymervcs-server
-```
-
-```ini
-[Service]
-Environment=LETS_ENCRYPT_PRODUCTION=1
-```
-
-```bash
-sudo systemctl restart polymervcs-server
-```
-
-### macOS
-
-```bash
-sudo /usr/libexec/PlistBuddy -c "Add :EnvironmentVariables:LETS_ENCRYPT_PRODUCTION string 1" /Library/LaunchDaemons/com.polymervcs.server.plist
-sudo launchctl bootout system/com.polymervcs.server
-sudo launchctl bootstrap system /Library/LaunchDaemons/com.polymervcs.server.plist
-```
-
-> [!IMPORTANT]
-> The installer replaces the plist when you [update the server](maintenance.md#update-the-server), so run these commands again after each update.
-
-### Windows
-
-In PowerShell, as an administrator:
-
-```powershell
-Set-ItemProperty -Path HKLM:\SYSTEM\CurrentControlSet\Services\polymervcs-server -Name Environment -Type MultiString -Value 'LETS_ENCRYPT_PRODUCTION=1'
-Restart-Service polymervcs-server
-```
-
-### Docker
-
-Docker restarts the container after the trial run whether it worked or not, so check `docker logs polymervcs` for the result. Then recreate the container with `LETS_ENCRYPT_PRODUCTION` set. See [Docker](install.md#docker).
-
-### Run by hand
-
-```bash
-LETS_ENCRYPT_PRODUCTION=1 pvcsserver
-```
+With Docker, give the settings as environment variables, `TLS_DOMAIN` and `LETS_ENCRYPT`. Docker restarts the container after the trial run whether it worked or not, so check `docker logs polymervcs` for the result, then recreate the container with `LETS_ENCRYPT=Production`. See [Docker](install.md#docker).
 
 ## Open the firewall
 

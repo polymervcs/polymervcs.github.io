@@ -17,6 +17,7 @@ The server creates it the first time it starts:
   "port": 3000,
   "tls_domain": null,
   "tls_port": 443,
+  "lets_encrypt": "Staging",
   "login_type": "SelfManaged",
   "base_url": "http://localhost/",
   "smtp": null,
@@ -58,8 +59,6 @@ Environment=TLS_DOMAIN=vcs.example.com
 
 Then restart the server, as in [Apply changes](#apply-changes).
 
-`LETS_ENCRYPT_PRODUCTION` is the one setting that's only an environment variable. It isn't saved to `config.json`. See [Turn on HTTPS](https.md#turn-on-https).
-
 ## Settings
 
 | Setting | Environment variable | Option | Default |
@@ -67,6 +66,7 @@ Then restart the server, as in [Apply changes](#apply-changes).
 | `port` | `PORT` | `--port` | `3000` |
 | `tls_domain` | `TLS_DOMAIN` | `--tls-domain` | |
 | `tls_port` | `TLS_PORT` | `--tls-port` | `443` |
+| `lets_encrypt` | `LETS_ENCRYPT` | `--lets-encrypt` | `Staging` |
 | `base_url` | `BASE_URL` | `--base-url` | `http://localhost/` |
 | `login_type` | `LOGIN_TYPE` | `--login-type` | `SelfManaged` |
 | `smtp.server_url` | `SMTP_SERVER_URL` | `--smtp-server-url` | |
@@ -92,6 +92,15 @@ The domain name to serve HTTPS for, such as `vcs.example.com`. Setting it turns 
 ### `tls_port`
 
 The port the server serves HTTPS and HTTP/3 on, when `tls_domain` is set. Leave it at `443` unless something forwards port 443 to another one. See [Ports](https.md#ports).
+
+### `lets_encrypt`
+
+Which Let's Encrypt service the certificate for `tls_domain` comes from:
+
+- `Staging` (`staging` as an option) only does a trial run: the server checks that it can get a certificate, logs whether it could, and stops. It's the default.
+- `Production` (`production` as an option) gets the real certificate, and serves HTTPS with it.
+
+See [Turn on HTTPS](https.md#turn-on-https). It has no effect without `tls_domain`.
 
 ### `base_url`
 
