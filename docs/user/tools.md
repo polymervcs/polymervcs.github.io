@@ -40,7 +40,7 @@ code --diff "$OLD" "$NEW"
 
 ## Check for updates
 
-The top of **Settings** shows which version you have. Click **Check for update** to see whether there's a newer one. To update, see [Install the GUI client](install.md#updates).
+The top of **Settings** shows which version you have. Click **Check for update** to see whether there's a newer one. To update, see [Install clients](install.md#updates).
 
 ## Where settings are kept
 

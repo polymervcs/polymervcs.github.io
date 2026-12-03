@@ -1,4 +1,4 @@
-# Commit changes
+# Committing changes
 
 ## Seeing your changes
 

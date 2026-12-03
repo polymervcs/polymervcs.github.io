@@ -1,4 +1,4 @@
-# Installing clients
+# Install clients
 
 The PolymerVCS GUI and CMD clients can be found on the [downloads page](/downloads).
 
@@ -34,7 +34,7 @@ On Linux, the GUI client is in your applications menu as **PolymerVCS**, and `pv
 
 ## macOS
 
-In a Terminal windows, download and open the installer:
+In a Terminal window, download and open the installer:
 
 ```bash
 curl -fLO https://github.com/polymervcs/polymervcs/releases/download/v{{version}}/polymervcs-{{version}}-universal.pkg
@@ -63,7 +63,7 @@ curl.exe -fLO https://github.com/polymervcs/polymervcs/releases/download/v{{vers
 
 PolymerVCS needs 64-bit Windows 10 or later.
 
-- By default, The GUI client is installed in `C:\Program Files\PolymerVCS` and added to the Start menu as **PolymerVCS**.
+- By default, the GUI client is installed in `C:\Program Files\PolymerVCS` and added to the Start menu as **PolymerVCS**.
 - `pvcs` is installed in the `bin` folder there, which setup adds to your `PATH`. Open a new terminal to use it.
 - The GUI client needs the Microsoft Edge WebView2 Runtime. Most Windows 10 and 11 PCs already have it. If yours doesn't, setup downloads and installs it, which needs an internet connection.
 

@@ -8,7 +8,7 @@ PolymerVCS is a version control system for game development, and for other proje
 ## PolymerVCS apps
 
 - **GUI Client** allows users to commit changes, create and switch branches, and merge to a repository.
-- **CMD Client** For those who don't want to use a GUI, and for scripting & CI/CD pipelines.
+- **CMD Client** is for those who don't want to use a GUI, and for scripting & CI/CD pipelines.
 - **Server** holds the repository and user accounts. Its web UI allows admins to set up users, roles, and permissions.
 
 Everything is on the [downloads page](/downloads), and every app works on Linux, macOS, and Windows.
@@ -24,4 +24,4 @@ If you're setting up a server for your team, [install the server](admin/install.
 - HTTPS needs a domain name, and is only served to clients on port 443. A certificate from Let's Encrypt also needs the server to be reachable from the internet. A server only reachable on a private network or VPN needs a certificate from [Cert Warden](admin/https.md#use-a-certificate-from-cert-warden), or [its own certificate](admin/https.md#use-your-own-certificate), for HTTPS.
 - Your own certificate isn't reloaded when you renew it. Restart the server afterwards. See [Renew it](admin/https.md#renew-it).
 - Email needs HTTPS. See [Invite links and email](admin/https.md#invite-links-and-email).
-- Sending email through mail servers that only offer port 587 with STARTTLS. See [Configuration](admin/configuration.md#email).
+- Sending email through mail servers that only offer port 587 with STARTTLS isn't supported yet. See [Configuration](admin/configuration.md#email).

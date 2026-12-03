@@ -1,6 +1,6 @@
 # Command line
 
-`pvcs` is the PolymerVCS command-line client. It's installed along with the GUI client on Windows and macOS, and in its own package on Linux. See [Install the GUI client](install.md).
+`pvcs` is the PolymerVCS command-line client. It's installed along with the GUI client on Windows and macOS, and in its own package on Linux. See [Install clients](install.md).
 
 `pvcs` uses the GUI client's sign-ins, so once you've signed in to a server in the GUI client, `pvcs` is signed in to it too.
 
@@ -33,7 +33,7 @@ Creates a workspace in a new folder called `<name>`, in the current folder, and 
 
 ### `pvcs status`
 
-Shows which branch the workspace is on. It doesn't list pending changes yet, so ignore the **No changes detected** at the end, and use the GUI client's **Pending Changes** tab to see them.
+Shows the workspace's name and which branch it's on. It doesn't list pending changes yet, so ignore the **No changes detected** at the end, and use the GUI client's **Pending Changes** tab to see them.
 
 ### `pvcs refresh-pending`
 

@@ -87,7 +87,7 @@ See [Cert Warden's documentation](https://www.certwarden.com) for installing it 
 2. Set up a challenge provider for the domain. Cert Warden starts with an HTTP challenge for every domain, which only works if Let's Encrypt can reach Cert Warden from the internet on port 80. For a server on a private network, replace it with a DNS provider, such as Cloudflare, or any provider that acme.sh supports.
 3. Add a private key for the certificate.
 4. Add a certificate, with:
-   - its **name** set to the PolymerVCS server's domain, such as `vcs.example.com`. To give it another name, set [`cert_warden_cert_name`](configuration.md#cert-warden) to that.
+   - its **name** set to the PolymerVCS server's domain, such as `vcs.example.com`. To give it another name, set [`cert_warden.cert_name`](configuration.md#cert-warden) to that, or `CERT_WARDEN_CERT_NAME` with Docker.
    - its **subject**, the domain it covers, set to the PolymerVCS server's domain. A wildcard certificate, such as one for `*.example.com`, works too.
    - the private key from step 3.
 5. Order the certificate, and wait for Cert Warden to say it's valid.
