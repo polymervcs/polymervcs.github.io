@@ -33,3 +33,9 @@ Pending changes are how the files in your workspace differ from its commit: file
 ## Merging
 
 Merging brings the changes from another commit into your workspace. For example, you merge a finished feature branch into `main`, or merge `main` into your own branch to catch up with your team. Changes that don't overlap are combined for you. Files that were changed on both sides are conflicts, and you choose how to resolve each one. Then you commit the result. See [Merging](merging.md).
+
+## File locks
+
+Some files, like textures, models, audio and scenes, can't be merged. A file lock makes sure only one person changes such a file at a time: while you hold its lock, nobody else can commit changes to it. Your server's admin chooses which files are locked by setting up [lock rules](../admin/lock-rules.md), and the GUI client locks a file as soon as you save a change to it.
+
+Each lock is *toward* a destination branch, usually `main`. Committing the file on that branch releases the lock. Committing it on another branch, such as `main/feature`, means the lock is **Retained** by your commit until you merge it into the destination branch. See [Locking files](locking-files.md).
