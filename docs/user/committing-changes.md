@@ -47,7 +47,7 @@ In **Branch Explorer**, select a commit, then click **Details** to see what it c
 
 ## Changing a commit's comment
 
-Right-click a commit in **Branch Explorer** or **Commits** and click **Change Message**. Enter the new comment, and click **Save**.
+Right-click a commit in **Branch Explorer** or **Commits** and click **Change Message**, or click **Edit** next to the message in the commit's [details](#looking-at-a-commit). Enter the new comment, and click **Save**.
 
 What you can change depends on your role. Usually you can change the comments of your own commits, and admins can change anyone's.
 
