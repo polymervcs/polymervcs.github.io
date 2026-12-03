@@ -143,7 +143,7 @@ How people sign in. The only choice so far is `SelfManaged` (`self-managed` as a
 
 ## Email
 
-With email set up, the server emails invites and password reset links, and tells admins when there's a new version. Without it, nothing is emailed, and you send each link yourself.
+With email set up, the server emails invites and password reset links, lets people [reset a forgotten password](../user/account.md#reset-a-forgotten-password) themselves, and tells admins when there's a new version. Without it, nothing is emailed, you send each link yourself, and only admins can reset passwords.
 
 The server only sends email when it has [HTTPS](https.md). Without HTTPS, it ignores these settings, and logs that no emails will be sent.
 

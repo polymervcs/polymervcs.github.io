@@ -33,6 +33,8 @@ You can't change your own role. The server always needs at least one admin who h
 
 ## Reset someone's password
 
+When the server can [send email](configuration.md#email), people who forget their password can reset it themselves, with **Forgot your password?** on the web UI's sign-in page. See [Reset a forgotten password](../user/account.md#reset-a-forgotten-password). Without email, they need you to do it.
+
 If someone has forgotten their password, or you think it's been stolen, click **Reset password** in their row, then choose:
 
 - **Send reset link**, when they've forgotten it. They get a link to choose a new password, which works once and expires after 24 hours. Their current password keeps working until they use it.
@@ -42,7 +44,10 @@ Either way, choosing a new password signs them out everywhere else, and they kee
 
 As with invites, the server emails the link if [email is set up](configuration.md#email). Otherwise, or if the email couldn't be sent, the page shows the link instead, for you to send them yourself.
 
-You can only reset the password of someone who has accepted their invite, and whose role can't do anything yours can't. You can't reset your own password here.
+You can only reset the password of someone who has accepted their invite, and whose role can't do anything yours can't. You can't reset your own password here. Change it on your account page instead. See [Change your password](../user/account.md#change-your-password).
+
+> [!IMPORTANT]
+> Without email, only an admin can reset a forgotten password. If you're the server's only admin and you forget yours, nobody can reset it. Set up email, or invite a second admin.
 
 ## Sign-ins
 

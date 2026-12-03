@@ -14,7 +14,7 @@ Your invite arrives either as an email, or as a link your admin sends you direct
 2. Choose a strong password.
 3. Click **Set password**.
 
-That also signs you in to the server's web UI. You don't need the web UI to use PolymerVCS, so you can close it.
+That also signs you in to the server's web UI. You don't need the web UI to use PolymerVCS, so you can close it. It's where you [change your password](account.md#change-your-password), or reset it if you forget it.
 
 The link only works once, and it expires 7 days after it was sent. If it's expired, ask your admin to resend your invite.
 
