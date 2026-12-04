@@ -15,7 +15,19 @@ PolymerVCS only reaches a server by name over HTTPS. If your server doesn't have
 You haven't used PolymerVCS for a while. Sign in again in the GUI client.
 
 **You are not signed in to …**\
-`pvcs` has no sign-in for that server. Sign in with the GUI client, or with `pvcs signin`.
+`pvcs` has no sign-in for that server. Sign in with the GUI client, or with `pvcs signin`. On Linux without a Secret Service running, such as over SSH, sign-ins are forgotten when the computer restarts. See [Where settings are kept](tools.md#where-settings-are-kept).
+
+**Please unlock your Keyring and try again**, **Keyring Locked**\
+On Linux, the Secret Service that keeps your sign-ins is locked. Unlock it, such as with your desktop's passwords app, then run the command again, or click **Try Again** in the GUI client.
+
+**No keyring is available to keep your session in**, **Couldn't open the macOS Keychain …**, **Couldn't open the Windows Credential Manager …**\
+PolymerVCS couldn't reach your computer's keyring, so it can't keep you signed in. On Linux, check that GNOME Keyring, KWallet or another Secret Service is running, or that the kernel keyring is available. See [Where settings are kept](tools.md#where-settings-are-kept).
+
+**Your saved session for … couldn't be read. Please sign in again.**\
+The sign-in in your keyring is damaged. Sign in again to replace it.
+
+**No server URL given: set PVCS_SERVER_URL or enter it when asked**, **No email given …**, **No password given …**\
+`pvcs signin` ran out of input before it had everything it needed. Set the environment variable it names, or give it one line of input for each value that isn't set. See [`pvcs signin`](command-line.md#pvcs-signin).
 
 ## Passwords
 

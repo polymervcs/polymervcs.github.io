@@ -12,16 +12,39 @@ Run the commands that work on a workspace from the workspace's top folder, the o
 ## Get started
 
 ```bash
-pvcs signin vcs.example.com you@example.com 'your password'
+pvcs signin
 pvcs create-workspace vcs.example.com my-game
 cd my-game
 ```
 
 ## Commands
 
-### `pvcs signin <server-url> <email> <password>`
+### `pvcs signin`
 
-Signs in to a server, given by its address, such as `vcs.example.com` or `192.168.1.20:3000`. See [Sign in to the GUI client](get-started.md#sign-in-to-the-gui-client). The password is part of the command, so your shell may save it in its history. To avoid that, sign in with the GUI client instead.
+Signs in to a server. It asks for the server's address, such as `vcs.example.com` or `192.168.1.20:3000`, then your email address, then your password, which isn't shown as you type it. Each one is checked before the next is asked for, so a mistyped address doesn't cost you a password. See [Sign in to the GUI client](get-started.md#sign-in-to-the-gui-client).
+
+```text
+$ pvcs signin
+Server URL: vcs.example.com
+Email: you@example.com
+Password:
+```
+
+To sign in without being asked, such as in a script or CI, set any of these environment variables. `pvcs signin` only asks for the ones that aren't set. An empty variable counts as not set.
+
+| Variable | Holds |
+| --- | --- |
+| `PVCS_SERVER_URL` | The server's address |
+| `PVCS_EMAIL` | Your email address |
+| `PVCS_PASSWORD` | Your password |
+
+When `pvcs` isn't run in a terminal, it reads whatever it still needs from its input instead, one per line in the order above, so they can be piped in:
+
+```bash
+printf '%s\n' "$PASSWORD" | PVCS_SERVER_URL=vcs.example.com PVCS_EMAIL=you@example.com pvcs signin
+```
+
+Your sign-in is kept in your computer's keyring, shared with the GUI client. See [Where settings are kept](tools.md#where-settings-are-kept).
 
 ### `pvcs signout`
 

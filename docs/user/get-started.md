@@ -24,7 +24,7 @@ The link only works once, and it expires 7 days after it was sent. If it's expir
 2. Enter the server's address, exactly as your admin gave it to you: a domain name such as `vcs.example.com`, or an IP address and port such as `192.168.1.20:3000`. You don't need `http://` or `https://`, as PolymerVCS works out which to use.
 3. Enter your email address and password, then click **Submit**.
 
-The GUI client keeps you signed in. If you haven't used it for about a day, it asks you to sign in again.
+The GUI client keeps you signed in, in your computer's keyring. See [Where settings are kept](tools.md#where-settings-are-kept). If you haven't used it for about a day, it asks you to sign in again.
 
 ## Create a workspace
 

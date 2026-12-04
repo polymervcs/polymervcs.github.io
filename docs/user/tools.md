@@ -44,6 +44,16 @@ The top of **Settings** shows which version you have. Click **Check for update**
 
 ## Where settings are kept
 
-The GUI client's settings, your sign-ins and your list of recent workspaces are in `.pvcs/config.json` in your home folder (`%USERPROFILE%\.pvcs\config.json` on Windows). `pvcs` uses the same file. It holds what keeps you signed in, so don't share it.
+The GUI client's settings and your list of recent workspaces are in `.pvcs/config.json` in your home folder (`%USERPROFILE%\.pvcs\config.json` on Windows). `pvcs` uses the same file. On Linux and macOS, only you can read it.
 
 If the file can't be read, the GUI client renames it to `config.json.bak` and starts again with default settings.
+
+Sign-ins are stored securely in your computer's keyring: One for each server, under **PolymerVCS**:
+
+| Platform | Keyring |
+| --- | --- |
+| Windows | Credential Manager |
+| macOS | Keychain |
+| Linux | The Secret Service, such as GNOME Keyring or KWallet. Where none is running, such as over SSH, the kernel keyring, which forgets your sign-ins when the computer restarts. |
+
+On Linux, the Secret Service has to be unlocked for PolymerVCS to use it. It usually is once you've logged in to your desktop. If it's locked, PolymerVCS asks you to unlock it rather than prompting for its password, so unlock it yourself, such as with your desktop's passwords app, then try again.
