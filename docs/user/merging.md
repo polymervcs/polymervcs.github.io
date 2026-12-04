@@ -12,6 +12,8 @@ Changes are merged *into* your workspace, so first switch to the branch that sho
 
 PolymerVCS compares both sides with the last commit they have in common, and opens the **Merge** tab. A workspace can only have one merge in progress at a time.
 
+There's nothing to merge from a commit that's already part of your branch's history, such as a commit you've merged before, or the commit on `main` that your branch was created from. PolymerVCS says **Commit … is already in the history of commit …**, and doesn't start a merge.
+
 ## Resolve conflicts
 
 The top of the **Merge** tab says which branch you're merging from, and how many of the conflicts are resolved. Below that are:

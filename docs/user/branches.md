@@ -27,6 +27,14 @@ You can't switch while you have pending changes, or while a merge is in progress
 
 New commits always go on a branch's latest commit, so switching to an older commit is for looking at the files as they were. To make changes from there, create a branch from it.
 
+## Get your team's latest changes
+
+When someone else commits to the branch your workspace is on, your workspace stays on the commit it was on, which is no longer the branch's latest. To move up to theirs, switch to your own branch again: right-click it in **Branches** and click **Switch to branch**, or run [`pvcs switch`](command-line.md#pvcs-switch-branch) with its full name. Your workspace moves to the branch's latest commit, and its files are rewritten to match.
+
+The GUI client catches up with the server whenever it reloads the workspace, such as when you open it, or click **Refresh** in **Pending Changes**. **Branch Explorer** then shows any new commits after your workspace's.
+
+Switching needs no pending changes, so get the latest changes before you start work. Once your workspace is behind its branch, you can't commit there either. See [A commit on this branch already has this parent](troubleshooting.md#pending-changes) for what to do then.
+
 ## Rename a branch
 
 1. Right-click a branch in **Branches** and click **Rename Branch**.

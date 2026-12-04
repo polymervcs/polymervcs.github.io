@@ -11,6 +11,9 @@ The server's address is empty, or isn't in a form PolymerVCS understands. Enter 
 **I can't reach a server by its name.**\
 PolymerVCS only reaches a server by name over HTTPS. If your server doesn't have [HTTPS](../admin/https.md), use its IP address and port instead. If it does, check with your admin that UDP port 443 is open, as PolymerVCS connects over HTTP/3.
 
+**Couldn't reach the server at …**\
+PolymerVCS checks that it can reach the server before it uploads a commit, and couldn't. Your changes are still pending, so commit again once it can. Check your network connection, and with your admin that the server is running. For a server reached by name, UDP port 443 has to be open too, as above.
+
 **Your session for … has expired. Please sign in again.**\
 You haven't used PolymerVCS for a while. Sign in again in the GUI client, or with [`pvcs signin`](command-line.md#pvcs-signin).
 
@@ -70,7 +73,15 @@ Changes made while the workspace wasn't open in the GUI client, or with `pvcs`, 
 Check at least one item in **Pending Changes** before you commit.
 
 **A commit on this branch already has this parent. Commit from the branch's latest commit or create a new branch**\
-Your workspace is on an older commit of its branch, and new commits only go on a branch's latest commit. Create a branch from your workspace's commit and commit there. To switch to the new branch, you need to have no pending changes, so if you've already made changes, copy the changed files somewhere safe, undo them, create and switch to the branch, then copy them back.
+Your workspace is on an older commit of its branch, usually because someone else has committed to it since, and new commits only go on a branch's latest commit. Create a branch from your workspace's commit and commit there. To switch to the new branch, you need to have no pending changes, so if you've already made changes, copy the changed files somewhere safe, undo them, create and switch to the branch, then copy them back.
+
+## Commits
+
+**The workspace is on this commit, so its pending changes must be committed or undone before it can be deleted**\
+Deleting the commit your workspace is on moves the workspace back to the commit before it, which can't be done while you have pending changes. Commit or undo them first. See [Deleting a commit](committing-changes.md#deleting-a-commit).
+
+**This commit is being merged from and cannot be deleted**\
+Your workspace has a merge in progress from this commit. Finish the merge by applying and committing it, or [cancel it](merging.md#cancel-a-merge), then delete the commit.
 
 ## Branches
 
@@ -102,6 +113,18 @@ A workspace has one merge at a time. Finish or cancel the current one first.
 **Cannot merge commit into itself**\
 You chose to merge from the commit your workspace is already on, such as by running `pvcs merge-from-branch` with your workspace's own branch. Merge from a commit on the other branch.
 
+**Commit … is already in the history of commit …**\
+The commit you chose to merge from is already part of your branch, so there's nothing to merge. You may have merged it before, or your branch may have been created from it. Only commits made on the other branch since then can be merged. See [Start a merge](merging.md#start-a-merge).
+
+**… has already been resolved, so undo its resolution first**\
+You chose how to resolve a conflict that's already resolved. To change how it's resolved, right-click it under **Merged changed items**, **Merged added items** or **Merged deleted items** in **Pending Changes**, click **Undo resolution**, then resolve it again.
+
+**… has been deleted or renamed, so undo that before resolving …**\
+The conflict is in a folder you've deleted or renamed in your workspace, so resolving it would bring the folder back. [Undo](committing-changes.md#undoing-changes) the folder's deletion or rename first, then resolve the conflict.
+
+**… has been changed since the merge, so undo that first**\
+You're cancelling the merge, or undoing a resolution, and would lose a change you've made since to a file the merge wrote. Undo your change to that file first. To keep it, copy the file somewhere safe before you undo it.
+
 **All conflicts must be resolved before applying a merge**\
 Resolve every item under **Conflicting items** in the **Merge** tab.
 
@@ -124,6 +147,12 @@ See [When a file can't be locked](locking-files.md#when-a-file-cant-be-locked).
 
 **No lock rule covers … on …**\
 `pvcs lock` or `pvcs unlock` was given a file that no [lock rule](../admin/lock-rules.md) covers on your workspace's branch, so it can't be locked. Check the file's path, such as `art/hero.png`. A rule's excluded branches can leave a file uncovered on some branches. If the file should be locked, ask your admin to add a rule for it.
+
+**… isn't in the workspace**\
+`pvcs lock` or `pvcs unlock` was given a path outside the workspace, such as one with too many `..` in it. Give each file's path from the workspace's top folder, such as `art/hero.png`, and run the command from there.
+
+**The lock on … has changed hands. Try again**, **One of the locks no longer exists**\
+While you were releasing or removing a lock, someone else took it, or it was released or removed. Nothing was released. Try again, which picks up the lock as it is now. On the **File Locks** page of the server's web UI, reload the page first. See [Release a lock](locking-files.md#release-a-lock).
 
 **The changes were undone, but their file locks couldn't be released: …**\
 The undo worked, but you still hold the locks on the files it undid, so nobody else can change them. The end of the message says why. As the files are no longer pending changes, release their locks with [`pvcs unlock`](command-line.md#pvcs-unlock-paths), or on the **File Locks** page of the server's web UI. See [Release a lock](locking-files.md#release-a-lock).

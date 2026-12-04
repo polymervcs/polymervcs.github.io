@@ -118,6 +118,8 @@ Moves the workspace to the latest commit of a branch, given by its full name, su
 
 It looks through the workspace for changes first, like [`pvcs refresh-pending`](#pvcs-refresh-pending), and doesn't switch while you have pending changes, or while a merge is in progress. See [Switch branches](branches.md#switch-branches).
 
+Give it the branch the workspace is already on to move up to that branch's latest commit, with the commits others have made since. See [Get your team's latest changes](branches.md#get-your-teams-latest-changes).
+
 ### `pvcs merge-from-branch <branch>`
 
 Starts merging from the latest commit of a branch, given by its full name. Resolve and apply the merge in the GUI client. See [Merging](merging.md).
@@ -145,6 +147,18 @@ Checks whether there's a newer version of PolymerVCS.
 ### `pvcs --help` and `pvcs --version`
 
 Lists the commands, or shows which version you have.
+
+## Exit status
+
+For scripts and CI, `pvcs` exits with:
+
+| Status | When |
+| --- | --- |
+| `0` | The command worked. |
+| `1` | The command failed. Why is printed to standard error. |
+| `2` | The command or its arguments weren't understood, such as a misspelled command or a missing argument. |
+
+Output that a command lists, such as `pvcs find branches`, goes to standard output. `pvcs update` exits with `0` whether or not there's a newer version, so check what it prints instead.
 
 ## Not available yet
 

@@ -238,6 +238,7 @@ The server reads two files from `cert/` in its [data folder](data.md), named aft
 Certificates from other tools need renaming, or converting:
 
 - **certbot**, or another ACME client: copy `fullchain.pem` as `vcs.example.com.crt` and `privkey.pem` as `vcs.example.com.key`. certbot keeps them in `/etc/letsencrypt/live/vcs.example.com/`. A DNS challenge lets it get a certificate for a server that isn't reachable from the internet.
+- **Tailscale**, for a server that people reach over your tailnet: with HTTPS certificates turned on for the tailnet in Tailscale's admin console, run `tailscale cert` on the server with the server's full name in the tailnet, such as `tailscale cert vcs.example-tailnet.ts.net`. It writes `vcs.example-tailnet.ts.net.crt` and `vcs.example-tailnet.ts.net.key`, already named the way the server needs, so set `tls_domain` to that same name. Its certificates come from Let's Encrypt, so run it again, and copy the files over, about once a month. See [Renew it](#renew-it).
 - **A `.pfx` or `.p12` file**, as Windows and many organizations use: split it with OpenSSL, which asks for its password:
 
   ```bash
