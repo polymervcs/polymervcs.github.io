@@ -36,7 +36,7 @@ To restore a backup, stop the server, put the copy in place of its data folder, 
 
 ## Deleted branches and commits
 
-When a branch or commit is deleted, the server remembers that for 30 days, so that workspaces that haven't been opened for a while still find out about it. Then it forgets it.
+When a branch or commit is deleted, the server remembers that for 30 days, so that workspaces can catch up by downloading only what's changed. Then it forgets it. A workspace that hasn't caught up with the server for longer than that downloads the repository's whole database again instead, though not the file contents it already has. Either way, workspaces on a deleted branch or commit move off it. See [When your branch or commit is deleted](../user/branches.md#when-your-branch-or-commit-is-deleted).
 
 ## Move files to S3
 

@@ -53,3 +53,14 @@ Right-click a branch in **Branches**, click **Delete Branch**, then click **Dele
 What you can rename and delete depends on your role. Usually you can rename and delete the branches you created, and admins can rename and delete anyone's.
 
 From the command line, use [`pvcs rename-branch`](command-line.md#pvcs-rename-branch-branch-new-name) and [`pvcs delete-branch`](command-line.md#pvcs-delete-branch-branch).
+
+## When your branch or commit is deleted
+
+Someone else can delete the branch or commit your workspace is on, or the commit you're merging from. Your workspace finds out the next time it catches up with the server, such as when you open it, and moves:
+
+- off a deleted commit, to the commit before it on the same branch. If it was the branch's first commit, the workspace moves to the branch itself, which now has no commits.
+- off a deleted branch, to the commit the branch was created from.
+
+Your files aren't touched. Everything in them that differs from where the workspace moved to is listed in **Pending Changes**, including the changes a deleted commit made, so you can commit them again. The top of the window shows the branch the workspace is now on.
+
+If the workspace was merging from a deleted commit, or had to move, its merge is dropped. The files the merge wrote stay as they are, as pending changes.

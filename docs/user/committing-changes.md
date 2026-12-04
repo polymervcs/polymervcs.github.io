@@ -59,7 +59,7 @@ Right-click a commit in **Branch Explorer** or **Commits**, click **Delete commi
 - no branch has been created from it,
 - it hasn't been merged into another branch, and isn't being merged from in your workspace.
 
-If your workspace is on the commit you're deleting, commit or undo your pending changes first. The workspace then moves back to the commit before it.
+If your workspace is on the commit you're deleting, commit or undo your pending changes first. The workspace then moves back to the commit before it. Other people's workspaces on the commit move back too. See [When your branch or commit is deleted](branches.md#when-your-branch-or-commit-is-deleted).
 
 > [!CAUTION]
 > Deleting a commit cannot be undone.
