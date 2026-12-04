@@ -26,8 +26,8 @@ To add a role, enter its name under **Add a role** and click **Add role**. To re
 | List users | See the **Users** page | ✓ |
 | Invite users | Invite people, and resend invites | |
 | Remove users | Remove people from the server | |
-| Change user roles | Give people a different role, including **admin** | |
-| Reset user passwords | Send people password reset links, and force resets | |
+| Change user roles | Give people a different role. See [Change someone's role](users.md#change-someones-role) | |
+| Reset user passwords | Send people password reset links, and force resets. See [Reset someone's password](users.md#reset-someones-password) | |
 | List permissions | See which permissions each role and person has | ✓ |
 | List roles | See the **Roles & Permissions** page | ✓ |
 | Edit roles | Add, rename and delete roles, and change their permissions | |

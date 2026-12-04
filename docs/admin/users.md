@@ -29,6 +29,8 @@ Click **Remove user** in their row, then **Remove**. They're signed out everywhe
 
 Choose their new role from the list in the **Roles** column of their row. It's saved straight away, and they can do what the new role allows from then on. See [Roles and permissions](roles.md).
 
+You can only change someone's role when neither their current role nor their new one can do anything yours can't. So only someone with every permission, such as an admin, can make someone an admin, or move an admin to another role.
+
 You can't change your own role. The server always needs at least one admin who has accepted their invite, so the last one can't be moved to another role.
 
 ## Reset someone's password
@@ -51,6 +53,6 @@ You can only reset the password of someone who has accepted their invite, and wh
 
 ## Sign-ins
 
-People stay signed in to the GUI client and `pvcs`, which share a sign-in on each computer, until they haven't used PolymerVCS for about a day. Signing out of the server's web UI ends that sign-in on the server too.
+People stay signed in to the GUI client and `pvcs`, which share a sign-in on each computer, until they haven't used PolymerVCS for about a day. Signing out of the server's web UI, with **Sign out** in the bar at the top, ends that sign-in on the server too.
 
 To sign everyone out at once, such as when you think a sign-in has been stolen, stop the server, delete `auth/auth.secret` in its [data folder](data.md), and start it again. The server makes a new one, and every sign-in ends.

@@ -2,7 +2,7 @@
 
 ## See branches and commits
 
-- **Branch Explorer** draws the repository's branches and their commits, laid out by date, with arrows from where each branch was created and from each merge. Your workspace's position is shown too. Select a commit and click **Details** to see what it changed.
+- **Branch Explorer** draws the repository's branches and their commits, laid out by date, with arrows from where each branch was created and from each merge. Your workspace's position is shown too. Select a commit and click **Details** to see what it changed. Click **Refresh**, at the top, to show commits others have made since. See [Get your team's latest changes](#get-your-teams-latest-changes).
 - **Branches** lists every branch, by its full name.
 - **Commits** lists every commit.
 
@@ -31,7 +31,7 @@ New commits always go on a branch's latest commit, so switching to an older comm
 
 When someone else commits to the branch your workspace is on, your workspace stays on the commit it was on, which is no longer the branch's latest. To move up to theirs, switch to your own branch again: right-click it in **Branches** and click **Switch to branch**, or run [`pvcs switch`](command-line.md#pvcs-switch-branch) with its full name. Your workspace moves to the branch's latest commit, and its files are rewritten to match.
 
-The GUI client catches up with the server whenever it reloads the workspace, such as when you open it, or click **Refresh** in **Pending Changes**. **Branch Explorer** then shows any new commits after your workspace's.
+The GUI client catches up with the server whenever it reloads the workspace, such as when you open it, or click the **Refresh** button at the top of **Branch Explorer** or **Pending Changes**. **Branch Explorer** then shows any new commits after your workspace's.
 
 Switching needs no pending changes, so get the latest changes before you start work. Once your workspace is behind its branch, you can't commit there either. See [A commit on this branch already has this parent](troubleshooting.md#pending-changes) for what to do then.
 

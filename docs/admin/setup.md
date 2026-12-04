@@ -26,7 +26,7 @@ Once you're signed in, the bar at the top has links to:
 - **Lock Rules**, where you choose which files are locked. See [Lock rules](lock-rules.md).
 - **File Locks**, where you see who has which files locked, and release locks. See [See and release locks](lock-rules.md#see-and-release-locks).
 
-Everyone on the server can sign in to the web UI, but the links only appear for people whose role can use them. The bar also shows the server's version, when there's a newer version available, and the email address of whoever's signed in. Click that to open their account page, where they can [change their password](../user/account.md#change-your-password).
+Everyone on the server can sign in to the web UI, but the links only appear for people whose role can use them. The bar also shows the server's version, when there's a newer version available, and the email address of whoever's signed in. Click that to open their account page, where they can [change their password](../user/account.md#change-your-password). **Sign out**, at the right, signs out of the web UI.
 
 ## Next steps
 
