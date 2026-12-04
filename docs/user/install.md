@@ -72,3 +72,5 @@ To uninstall, use **Settings > Apps > Installed apps**.
 ## Updates
 
 To see whether there's a newer version, click **Check for update** in the GUI client's [Settings](tools.md), or run <code class="copy">pvcs update</code>. To update, download the new installer or package, and install it the same way as before. Your workspaces and settings are kept, and so are your sign-ins, with one exception:
+
+Versions before the keyring was added kept sign-ins in `.pvcs/config.json` in your home folder. When you update from one of those versions, your sign-ins there are ignored, so sign in again, in the GUI client or with [`pvcs signin`](command-line.md#pvcs-signin). The new version keeps your sign-ins in your computer's keyring, and removes the old ones from `config.json` the next time it saves your settings. See [Where settings are kept](tools.md#where-settings-are-kept).

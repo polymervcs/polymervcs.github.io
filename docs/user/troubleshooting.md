@@ -88,6 +88,9 @@ You can't merge into a branch that doesn't have any commits yet. Commit somethin
 **Merge already in progress**\
 A workspace has one merge at a time. Finish or cancel the current one first.
 
+**Cannot merge commit into itself**\
+You chose to merge from the commit your workspace is already on, such as by running `pvcs merge-from-branch` with your workspace's own branch. Merge from a commit on the other branch.
+
 **All conflicts must be resolved before applying a merge**\
 Resolve every item under **Conflicting items** in the **Merge** tab.
 
@@ -100,13 +103,33 @@ A merge commit includes every pending change. Check them all, then commit.
 **The merge tool closed without saving**\
 The conflict is only resolved once you save the merged file in your merge tool. Try again, and save before closing it.
 
+## Locking files
+
+**… is locked by someone else, in their workspace …**, **… can only be changed from its latest version, which is on …**\
+See [When a file can't be locked](locking-files.md#when-a-file-cant-be-locked).
+
+**No lock rule covers … on …**\
+`pvcs lock` or `pvcs unlock` was given a file that no [lock rule](../admin/lock-rules.md) covers on your workspace's branch, so it can't be locked. Check the file's path, such as `art/hero.png`. A rule's excluded branches can leave a file uncovered on some branches. If the file should be locked, ask your admin to add a rule for it.
+
+**… has no lock toward …**\
+`pvcs unlock` was given a file that nobody holds a lock on, so there's nothing to release. Run [`pvcs locks --all`](command-line.md#pvcs-locks) to see which files are locked.
+
 ## Diff and merge tools
 
-**No diff tool is set. Choose one in Settings.**\
-Choose a diff tool in [Settings](tools.md).
+**No diff tool is set. Choose one in Settings.**, **No merge tool is set in …**\
+Choose a diff or merge tool in [Settings](tools.md).
 
 **Couldn't run Beyond Compare (bcomp or bcompare)**, **Couldn't run Meld (meld)**\
 The tool isn't installed, or isn't on your `PATH`. See [Diff and merge tools](tools.md#beyond-compare-and-meld).
+
+**The diff tool command is empty**, **The merge tool command is empty**\
+The tool is set to **Custom**, but has no command. Enter one in [Settings](tools.md#custom-tools).
+
+**Couldn't parse the diff tool command …**, **Couldn't parse the merge tool command …**\
+The **Custom** command can't be split into arguments, usually because a quote has no closing quote to match it. Check that each `"` and `'` has a partner. See [Custom tools](tools.md#custom-tools).
+
+**Couldn't run diff tool …**, **Couldn't run merge tool …**\
+The first word of the **Custom** command isn't a program PolymerVCS can find. Use the program's full path, or add its folder to your `PATH`.
 
 ## Permissions
 
@@ -120,3 +143,9 @@ There's already a workspace in that folder. Open it with **Open Workspace**, or 
 
 **A workspace is missing from my recent workspaces.**\
 The GUI client drops workspaces it can't find, such as ones that were moved or deleted. To add one back, open it with **Open Workspace**.
+
+**The blob download ended partway through a blob**, **Received blob … which wasn't requested, or was corrupted in transit**\
+The download of file contents from the server was cut off or damaged, such as by a dropped connection. Try again. Files that were already downloaded aren't downloaded again, so it carries on from where it stopped.
+
+**The server is missing … of the requested blobs**\
+The server couldn't find the contents of some files. Trying again won't help. Ask your admin to check the server's [logs](../admin/maintenance.md#logs), and that its [file storage](../admin/configuration.md#file-storage) is set up the same as when those files were committed. Files can go missing after storage moves to S3 before the existing ones are [copied over](../admin/data.md#move-files-to-s3).
