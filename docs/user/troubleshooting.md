@@ -12,7 +12,7 @@ The server's address isn't in a form PolymerVCS understands. Enter a domain name
 PolymerVCS only reaches a server by name over HTTPS. If your server doesn't have [HTTPS](../admin/https.md), use its IP address and port instead. If it does, check with your admin that UDP port 443 is open, as PolymerVCS connects over HTTP/3.
 
 **Your session for … has expired. Please sign in again.**\
-You haven't used PolymerVCS for a while. Sign in again in the GUI client.
+You haven't used PolymerVCS for a while. Sign in again in the GUI client, or with [`pvcs signin`](command-line.md#pvcs-signin).
 
 **You are not signed in to …**\
 `pvcs` has no sign-in for that server. Sign in with the GUI client, or with `pvcs signin`. On Linux without a Secret Service running, such as over SSH, sign-ins are forgotten when the computer restarts. See [Where settings are kept](tools.md#where-settings-are-kept).
@@ -28,6 +28,15 @@ The sign-in in your keyring is damaged. Sign in again to replace it.
 
 **No server URL given: set PVCS_SERVER_URL or enter it when asked**, **No email given …**, **No password given …**\
 `pvcs signin` ran out of input before it had everything it needed. Set the environment variable it names, or give it one line of input for each value that isn't set. See [`pvcs signin`](command-line.md#pvcs-signin).
+
+**Server URL is empty**, **Email is empty**, **Password is empty**\
+`pvcs signin` got a blank line, or a variable or line with only spaces in it. In a script, check that each variable or line has a value, such as a CI secret that's actually set.
+
+**Email is invalid**\
+What `pvcs signin` was given isn't an email address, so it wasn't sent to the server. Check for a typo, or a `PVCS_EMAIL` that holds the wrong value.
+
+**No commands specified**\
+`pvcs` was run without a command. Run <code class="copy">pvcs --help</code> to list them.
 
 ## Passwords
 
@@ -66,7 +75,7 @@ Your workspace is on an older commit of its branch, and new commits only go on a
 ## Switching
 
 **Cannot switch while the workspace has pending changes**\
-Commit or undo your pending changes, then switch.
+Commit or undo your pending changes, then switch. `pvcs switch` looks through the workspace for changes first, so it also finds ones the GUI client hasn't listed yet.
 
 **Cannot switch while a merge is in progress**\
 Finish the merge by applying and committing it, or cancel it.

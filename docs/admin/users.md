@@ -51,6 +51,6 @@ You can only reset the password of someone who has accepted their invite, and wh
 
 ## Sign-ins
 
-People stay signed in to the GUI client until they haven't used it for about a day. Signing out of the server's web UI ends that sign-in on the server too.
+People stay signed in to the GUI client and `pvcs`, which share a sign-in on each computer, until they haven't used PolymerVCS for about a day. Signing out of the server's web UI ends that sign-in on the server too.
 
 To sign everyone out at once, such as when you think a sign-in has been stolen, stop the server, delete `auth/auth.secret` in its [data folder](data.md), and start it again. The server makes a new one, and every sign-in ends.

@@ -44,11 +44,23 @@ When `pvcs` isn't run in a terminal, it reads whatever it still needs from its i
 printf '%s\n' "$PASSWORD" | PVCS_SERVER_URL=vcs.example.com PVCS_EMAIL=you@example.com pvcs signin
 ```
 
-Your sign-in is kept in your computer's keyring, shared with the GUI client. See [Where settings are kept](tools.md#where-settings-are-kept).
+Your sign-in is kept in your computer's keyring, shared with the GUI client. See [Where settings are kept](tools.md#where-settings-are-kept). If you haven't used PolymerVCS for about a day, the sign-in expires, and commands stop with **Your session for … has expired**. Run `pvcs signin` again.
+
+#### In CI
+
+A CI job usually starts on a fresh machine or container, with no sign-in, and runners can sit unused for longer than a sign-in lasts. So run `pvcs signin` at the start of every job, with the variables above set from your CI's secrets:
+
+```bash
+pvcs signin
+pvcs create-workspace "$PVCS_SERVER_URL" build
+cd build
+```
+
+On Linux, CI machines rarely run a Secret Service, so `pvcs` keeps the sign-in in the kernel keyring instead. If that isn't available either, as in some containers, `pvcs signin` fails with **No keyring is available to keep your session in**. Then run the job somewhere the kernel keyring can be used.
 
 ### `pvcs signout`
 
-Signs out of the current workspace's server on this computer, in the GUI client as well.
+Signs out of the current workspace's server on this computer, in the GUI client as well. Like the other workspace commands, run it from a workspace's top folder. To sign out of a server you have no workspace for, use **Sign out** in the GUI client.
 
 ### `pvcs create-workspace <server-url> <name>`
 
@@ -102,10 +114,9 @@ Deletes a branch, given by its full name. The rules are the same as in the GUI c
 
 ### `pvcs switch <branch>`
 
-Moves the workspace to the latest commit of a branch, given by its full name, such as `main/feature`.
+Moves the workspace to the latest commit of a branch, given by its full name, such as `main/feature`, and rewrites its files to match. Files that a `.pvcsignore` ignores are left as they are.
 
-> [!WARNING]
-> Unlike the GUI client, `pvcs switch` doesn't rewrite your files to match the branch yet, or check for pending changes first. Switch branches in the GUI client.
+It looks through the workspace for changes first, like [`pvcs refresh-pending`](#pvcs-refresh-pending), and doesn't switch while you have pending changes, or while a merge is in progress. See [Switch branches](branches.md#switch-branches).
 
 ### `pvcs merge-from-branch <branch>`
 

@@ -71,4 +71,4 @@ To uninstall, use **Settings > Apps > Installed apps**.
 
 ## Updates
 
-To see whether there's a newer version, click **Check for update** in the GUI client's [Settings](tools.md), or run <code class="copy">pvcs update</code>. To update, download the new installer or package, and install it the same way as before. Your workspaces, settings and sign-ins are kept.
+To see whether there's a newer version, click **Check for update** in the GUI client's [Settings](tools.md), or run <code class="copy">pvcs update</code>. To update, download the new installer or package, and install it the same way as before. Your workspaces and settings are kept, and so are your sign-ins, with one exception:
