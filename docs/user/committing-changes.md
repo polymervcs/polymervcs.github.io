@@ -26,13 +26,13 @@ To select several items, click one, then Shift-click or Ctrl-click others (Cmd-c
 1. Describe your change in the **Comment** box.
 2. Click **Commit**.
 
-PolymerVCS uploads the checked changes, and records them as a new commit on your workspace's branch. Unchecked changes stay pending.
+PolymerVCS uploads the checked changes, and records them as a new commit on your workspace's working branch. Unchecked changes stay pending.
 
 You can only commit when your workspace is on its branch's latest commit. If it's on an older one, [create a branch](branches.md#creating-a-branch) from that commit, and commit there. To stay on the same branch when someone else commits to it, [get their changes](branches.md#getting-your-teams-latest-changes) before you start work.
 
 ## Undoing changes
 
-**Undo** puts every checked item back the way it is in your workspace's commit. Edits are discarded, deleted files come back, and added files are deleted.
+**Undo** puts every checked item back the way it is in your workspace's working commit. Edits are discarded, deleted files come back, and added files are deleted.
 
 > [!CAUTION]
 > Undos cannot be undone. The edits it discards and the added files it deletes are gone for good, so uncheck anything you want to keep first.

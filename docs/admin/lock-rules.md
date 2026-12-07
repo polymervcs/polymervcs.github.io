@@ -64,6 +64,3 @@ Everyone with **List file locks** can see the page. To free up a file, click one
 - **Remove** deletes the lock, even when a commit retains it. Anyone can then lock the file from its latest version on the destination branch. This cannot be undone.
 
 **Release and remove own file locks** lets people do this to their own locks, and **Release and remove any file lock** lets them do it to anyone's. See [Roles and permissions](roles.md).
-
-> [!IMPORTANT]
-> If your server was set up before file locking was added, the developer role doesn't have the file lock permissions yet. Give it **List file locks**, **Lock files** and **Release and remove own file locks** on the **Roles & Permissions** page. Without **Lock files**, the GUI client can't lock files as people change them, and only committing takes locks.
