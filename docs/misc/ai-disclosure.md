@@ -9,7 +9,7 @@ My choice to use LLMs and other generative AI tools will turn off some potential
 However *(and I know this is an incredibly suspect "however")*, I cannot deny the productivity gains that these tools have given me in the *very specific context* of human-directed, iterative, software engineering. But in just about every other context, these AI tools produce [obvious, grotesque, slop](https://www.404media.co/these-are-the-worst-chatgpt-flyers-youve-sent-us/).\
 As a (former?) game programmer and developer, I **despise** using AI tools in the creative process, and I believe they are fundamentally anti-art. But then how do I justify using them at all?\
 \
-Any code one writes (or generate) is in service of something else, usually solving a specific problem or achieving a specific goal, and as a Technical Director I did my best to instill this in my fellow devs:
+Any code one writes (or generates) is in service of something else, usually solving a specific problem or achieving a specific goal. As a Technical Director previously, I did my best to instill that in my fellow devs:
 
 > Did you implement the mechanics as desired from your fellow game designers?\
 > Did your custom editor tools allow your fellow artists to express their vision better?\
@@ -18,7 +18,7 @@ Any code one writes (or generate) is in service of something else, usually solvi
 So, let's leave the artistry, creativity, purpose, and meaning to actual human beings, but give them better and better tools to achieve so. Hence, why I created PolymerVCS.\
 \
 As PolymerVCS' author, I promise and guarantee:
-- All code (ai-generated or otherwise) is always hand-reviewed by a real human being (me).
+- All code (generated or otherwise) is always hand-reviewed by a real human being (me).
 - AI tools never commit or publish anything on their own; everything is run by me first.
 
 \- *Andrew Macdonald*
