@@ -122,7 +122,7 @@
 }
 
 /* Sidebar. On narrow screens it's a collapse collapse-arrow mb-8 rounded-box border border-base-300 lg:hidden
-   menu, and on wide ones an lg:sticky lg:top-8 lg:max-h-[calc(100vh-4rem)] lg:self-start lg:overflow-y-auto aside. */
+   menu, and on wide ones an lg:sticky lg:top-8 lg:self-start aside, which doesn't scroll by itself. */
 
 .docs-sidebar {
     margin-bottom: 2rem;
@@ -190,9 +190,12 @@ html:not(.sidebar-visible) .sidebar {
 }
 
 @media (min-width: 64rem) {
+    /* If it's taller than the window, it scrolls with the page until its last link is 2rem above the bottom of the
+       window, and then stays there, so every link can be seen by scrolling the page. index.hbs sets
+       --docs-sidebar-height. */
     .docs-sidebar {
         position: sticky;
-        top: 2rem;
+        top: min(2rem, 100vh - var(--docs-sidebar-height, 0px) - 2rem);
         align-self: start;
         margin: 0;
         border: 0;
@@ -207,12 +210,6 @@ html:not(.sidebar-visible) .sidebar {
     html .sidebar {
         display: block !important;
         padding: 0;
-    }
-
-    /* toc.js keeps the sidebar's scroll position from page to page, so the scrollbox is what scrolls. */
-    .sidebar-scrollbox {
-        max-height: calc(100vh - 4rem);
-        overflow-y: auto;
     }
 }
 

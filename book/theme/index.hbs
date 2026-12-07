@@ -174,12 +174,20 @@
                     <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle"></div>
                 </nav>
             </div>
-            <!-- toc.js scrolls the current page's link to the middle of the sidebar as soon as the sidebar is added,
-                 which can scroll the window too, so put the window back. -->
+            <!-- toc.js scrolls the current page's link to the middle of the sidebar as soon as the sidebar is added.
+                 The sidebar doesn't scroll, so that scrolls the window, so put the window back. -->
             <script>
                 if (window.scrollY !== scrollYBeforeSidebar) {
                     window.scrollTo(window.scrollX, scrollYBeforeSidebar);
                 }
+            </script>
+            <!-- css/chrome.css uses the sidebar's height to keep its last link in the window when it's taller than the
+                 window. It changes when the fonts load and when the window changes width. -->
+            <script>
+                const docsSidebar = document.querySelector('.docs-sidebar');
+                new ResizeObserver(function() {
+                    docsSidebar.style.setProperty('--docs-sidebar-height', docsSidebar.offsetHeight + 'px');
+                }).observe(docsSidebar);
             </script>
 
             <div id="mdbook-page-wrapper" class="page-wrapper">
