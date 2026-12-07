@@ -103,7 +103,7 @@ With [HTTPS](https.md), publish TCP and UDP port 443, and set `TLS_DOMAIN` to th
 docker run -d --name polymervcs --restart unless-stopped \
   -p 443:443 -p 443:443/udp -p 80:80 \
   -v polymervcs-data:/root/.pvcs-server \
-  -e TLS_DOMAIN=vcs.example.com \
+  -e TLS_DOMAIN=pvcs.example.com \
   -e PORT=80 \
   -e TLS_TYPE=LetsEncryptProduction \
   ghcr.io/polymervcs/polymervcs:latest
@@ -129,7 +129,7 @@ services:
       - "443:443/udp"
       - "80:80"
     environment:
-      TLS_DOMAIN: vcs.example.com
+      TLS_DOMAIN: pvcs.example.com
       PORT: 80
       TLS_TYPE: LetsEncryptProduction
     volumes:

@@ -20,7 +20,7 @@ Each invite link only works once, and it expires 7 days after it was sent. If it
 ## Signing in
 
 1. Open PolymerVCS.
-2. Enter the server's address, exactly as your admin gave it to you: a domain name such as `pvcs.example.com`, or an IP address and port such as `192.168.1.20:3000`. You don't need `http://` or `https://`, as PolymerVCS works out which to use.
+2. Enter the server's address, exactly as your admin gave it to you: a domain name such as `ppvcs.example.com`, or an IP address and port such as `192.168.1.20:3000`. You don't need `http://` or `https://`, as PolymerVCS works out which to use.
 3. Enter your email address and password, then click **Submit**.
 
 The GUI client keeps you signed in using your computer's secure storage. See [Where settings are kept](tools.md#where-settings-are-kept). If you've been inactive for about a day, the GUI client will ask you to sign in again.

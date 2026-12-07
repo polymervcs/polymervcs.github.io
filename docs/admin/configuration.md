@@ -55,7 +55,7 @@ sudo systemctl edit polymervcs-server
 
 ```ini
 [Service]
-Environment=TLS_DOMAIN=vcs.example.com
+Environment=TLS_DOMAIN=pvcs.example.com
 ```
 
 Then restart the server, as in [Apply changes](#apply-changes).
@@ -92,7 +92,7 @@ Without HTTPS, people include it in the server's address, such as `192.168.1.20:
 
 ### `tls_domain`
 
-The domain name to serve HTTPS for, such as `vcs.example.com`. Setting it turns HTTPS on, with a certificate from Let's Encrypt or your own, as [`tls_type`](#tls_type) says. See [HTTPS](https.md).
+The domain name to serve HTTPS for, such as `pvcs.example.com`. Setting it turns HTTPS on, with a certificate from Let's Encrypt or your own, as [`tls_type`](#tls_type) says. See [HTTPS](https.md).
 
 ### `tls_port`
 
