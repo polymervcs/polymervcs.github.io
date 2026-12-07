@@ -37,4 +37,4 @@ Everyone on the server can sign in to the web UI, but the links only appear for 
    Do this before your team creates workspaces, as each workspace remembers the address it was created with.
 2. To have invites emailed, [set up email](configuration.md#email). This needs HTTPS. Without it, you copy each invite link and send it yourself.
 3. [Invite your team](users.md).
-4. Send them the server's address, such as `vcs.example.com` or `192.168.1.20:3000`, and point them to [Install clients](../user/install.md) and [Get started](../user/get-started.md).
+4. Send them the server's address, such as `vcs.example.com` or `192.168.1.20:3000`, and point them to [Install clients](../user/install.md) and [Get started](../user/getting-started.md).

@@ -12,7 +12,7 @@ PolymerVCS is a version control system for game development, and for other proje
 
 ## Where to start
 
-If someone has invited you to their server, [install a client](user/install.md) then [get started](user/get-started.md).
+If someone has invited you to their server, [install a client](user/install.md) then [get started](user/getting-started.md).
 
 If you want to run a server, [install it](admin/install.md) and [set it up](admin/setup.md).
 

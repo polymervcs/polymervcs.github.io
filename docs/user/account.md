@@ -27,7 +27,7 @@ Changing your password signs you out everywhere else, including the GUI client a
 
 The link works once, and expires after 24 hours. Your old password keeps working until you use it. Choosing a new password signs you out everywhere, so sign in to the GUI client again with it.
 
-If you don't get an email, check your spam folder. The server sends at most one link every 5 minutes, and only to accounts that have [accepted their invite](get-started.md#accept-your-invite). If you haven't, ask your admin to resend your invite instead.
+If you don't get an email, check your spam folder. The server sends at most one link every 5 minutes, and only to accounts that have [accepted their invite](getting-started.md#accept-your-invite). If you haven't, ask your admin to resend your invite instead.
 
 **Forgot your password?** only appears when the server can send email, which needs [email set up](../admin/configuration.md#email) and [HTTPS](../admin/https.md). Without it, ask your admin to [reset your password](../admin/users.md#reset-someones-password).
 

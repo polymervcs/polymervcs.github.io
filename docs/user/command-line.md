@@ -21,7 +21,7 @@ cd my-game
 
 ### `pvcs signin`
 
-Signs in to a server. It asks for the server's address, such as `vcs.example.com` or `192.168.1.20:3000`, then your email address, then your password, which isn't shown as you type it. Each one is checked before the next is asked for, so a mistyped address doesn't cost you a password. See [Sign in to the GUI client](get-started.md#sign-in-to-the-gui-client).
+Signs in to a server. It asks for the server's address, such as `vcs.example.com` or `192.168.1.20:3000`, then your email address, then your password, which isn't shown as you type it. Each one is checked before the next is asked for, so a mistyped address doesn't cost you a password. See [Sign in to the GUI client](getting-started.md#sign-in-to-the-gui-client).
 
 ```text
 $ pvcs signin

@@ -6,7 +6,7 @@
 
 - [Concepts](user/concepts.md)
 - [Install clients](user/install.md)
-- [Get started](user/get-started.md)
+- [Getting started](user/getting-started.md)
 - [Your account](user/account.md)
 - [Committing changes](user/committing-changes.md)
 - [Branches](user/branches.md)
