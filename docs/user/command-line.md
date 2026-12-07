@@ -9,7 +9,7 @@ Run the commands that work on a workspace from the workspace's top folder, the o
 > [!NOTE]
 > `pvcs` only covers part of what the GUI client does so far. Use the GUI client for diffs, resolving merges, undoing changes, and deleting commits.
 
-## Get started
+## Getting started
 
 ```bash
 pvcs signin
@@ -103,11 +103,11 @@ Renames a branch, given by its full name, such as `main/feature`. `<new-name>` i
 pvcs rename-branch main/feature forest
 ```
 
-See [Rename a branch](branches.md#rename-a-branch).
+See [Renaming a branch](branches.md#renaming-a-branch).
 
 ### `pvcs delete-branch <branch>`
 
-Deletes a branch, given by its full name. The rules are the same as in the GUI client, and if the branch can't be deleted, it says why. See [Delete a branch](branches.md#delete-a-branch).
+Deletes a branch, given by its full name. The rules are the same as in the GUI client, and if the branch can't be deleted, it says why. See [Deleting a branch](branches.md#deleting-a-branch).
 
 > [!CAUTION]
 > `pvcs delete-branch` doesn't ask you to confirm first, and deleting a branch cannot be undone.
@@ -116,9 +116,9 @@ Deletes a branch, given by its full name. The rules are the same as in the GUI c
 
 Moves the workspace to the latest commit of a branch, given by its full name, such as `main/feature`, and rewrites its files to match. Files that a `.pvcsignore` ignores are left as they are.
 
-It looks through the workspace for changes first, like [`pvcs refresh-pending`](#pvcs-refresh-pending), and doesn't switch while you have pending changes, or while a merge is in progress. See [Switch branches](branches.md#switch-branches).
+It looks through the workspace for changes first, like [`pvcs refresh-pending`](#pvcs-refresh-pending), and doesn't switch while you have pending changes, or while a merge is in progress. See [Switching branches](branches.md#switching-branches).
 
-Give it the branch the workspace is already on to move up to that branch's latest commit, with the commits others have made since. See [Get your team's latest changes](branches.md#get-your-teams-latest-changes).
+Give it the branch the workspace is already on to move up to that branch's latest commit, with the commits others have made since. See [Getting your team's latest changes](branches.md#getting-your-teams-latest-changes).
 
 ### `pvcs merge-from-branch <branch>`
 
@@ -138,7 +138,7 @@ Lists the files that are locked, with who has each one, in which workspace, and 
 
 ### `pvcs unlock <paths>`
 
-Releases the locks on one or more files. Add `--remove` to delete the locks, even where a commit retains them. See [Release a lock](locking-files.md#release-a-lock).
+Releases the locks on one or more files. Add `--remove` to delete the locks, even where a commit retains them. See [Releasing a lock](locking-files.md#releasing-a-lock).
 
 ### `pvcs update`
 

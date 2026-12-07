@@ -6,7 +6,7 @@ Once a rule covers a file, PolymerVCS locks it when someone changes it. See [Loc
 
 Manage them on the **Lock Rules** page of the server's web UI. Everyone with **List lock rules** can see them, and **Edit lock rules** is needed to change them. See [Roles and permissions](roles.md).
 
-## Add lock rules
+## Adding lock rules
 
 Under **Add lock rules**:
 
@@ -48,7 +48,7 @@ Each rule has at least one **destination branch**, chosen from the repository's 
 
 **Excluded branches** are optional. Give each one as a full branch name, such as `main/experiment`, or with wildcards, such as `main/experiments/*` or `*/art-concepts/*`. Don't start or end them with `/`.
 
-## See and release locks
+## Seeing and releasing locks
 
 The **File Locks** page of the server's web UI lists every lock, with:
 

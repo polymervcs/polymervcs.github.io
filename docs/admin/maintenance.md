@@ -1,6 +1,6 @@
 # Updates and logs
 
-## Find out about updates
+## Finding out about updates
 
 The server checks for a new version once a day. When there is one:
 
@@ -9,9 +9,9 @@ The server checks for a new version once a day. When there is one:
 
 The server doesn't update itself.
 
-## Update the server
+## Updating the server
 
-Back up the server first. See [Data and backups](data.md#back-up-the-server). Then install the new version over the old one, the same way you installed it. The data folder is kept.
+Back up the server first. See [Data and backups](data.md#backing-up-the-server). Then install the new version over the old one, the same way you installed it. The data folder is kept.
 
 - **Debian, Ubuntu and Linux Mint**, **Fedora and openSUSE**: install the new package with `apt` or `dnf` as before. The service restarts with the new version.
 - **Arch Linux**: install the new package with `pacman -U`, then restart the service with `sudo systemctl try-restart polymervcs-server`.
@@ -38,7 +38,7 @@ The server logs what it's doing, including why it couldn't start with the settin
 | Windows | The `logs` folder in `C:\Windows\ServiceProfiles\LocalService\.pvcs-server` |
 | Docker | `docker logs polymervcs` |
 
-## Uninstall the server
+## Uninstalling the server
 
 Uninstalling leaves the data folder behind, unless you choose to delete it.
 

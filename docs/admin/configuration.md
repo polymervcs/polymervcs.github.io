@@ -28,7 +28,7 @@ The server creates it the first time it starts:
 
 The file can hold email and storage passwords, and Cert Warden's API keys, so on Linux and macOS, only the server's own user can read it. Edit it as an administrator, such as with `sudo nano`.
 
-## Apply changes
+## Applying changes
 
 The server reads `config.json` when it starts, so restart it after changing the file:
 
@@ -58,7 +58,7 @@ sudo systemctl edit polymervcs-server
 Environment=TLS_DOMAIN=pvcs.example.com
 ```
 
-Then restart the server, as in [Apply changes](#apply-changes).
+Then restart the server, as in [Applying changes](#applying-changes).
 
 ## Settings
 
@@ -102,16 +102,16 @@ The port the server serves HTTPS and HTTP/3 on, when `tls_domain` is set. Leave 
 
 Where the certificate for `tls_domain` comes from:
 
-- `LetsEncryptStaging` (`lets-encrypt-staging` as an option) only does a trial run with Let's Encrypt: the server checks that it can get a certificate, logs whether it could, and stops. It's the default. See [Use a certificate from Let's Encrypt](https.md#use-a-certificate-from-lets-encrypt).
+- `LetsEncryptStaging` (`lets-encrypt-staging` as an option) only does a trial run with Let's Encrypt: the server checks that it can get a certificate, logs whether it could, and stops. It's the default. See [Using a certificate from Let's Encrypt](https.md#using-a-certificate-from-lets-encrypt).
 - `LetsEncryptProduction` (`lets-encrypt-production` as an option) gets a real certificate from Let's Encrypt, keeps it renewed, and serves HTTPS with it.
-- `CertWarden` (`cert-warden` as an option) downloads the certificate from a Cert Warden server, set up with the [Cert Warden settings](#cert-warden), and serves each renewed one as soon as Cert Warden has it. See [Use a certificate from Cert Warden](https.md#use-a-certificate-from-cert-warden).
-- `Custom` (`custom` as an option) serves your own certificate, from `<tls_domain>.crt` and `<tls_domain>.key` in the `cert` folder in the server's data folder. See [Use your own certificate](https.md#use-your-own-certificate).
+- `CertWarden` (`cert-warden` as an option) downloads the certificate from a Cert Warden server, set up with the [Cert Warden settings](#cert-warden), and serves each renewed one as soon as Cert Warden has it. See [Using a certificate from Cert Warden](https.md#using-a-certificate-from-cert-warden).
+- `Custom` (`custom` as an option) serves your own certificate, from `<tls_domain>.crt` and `<tls_domain>.key` in the `cert` folder in the server's data folder. See [Using your own certificate](https.md#using-your-own-certificate).
 
 It has no effect without `tls_domain`.
 
 ### Cert Warden
 
-Where the server downloads its certificate from, when [`tls_type`](#tls_type) is `CertWarden`. See [Use a certificate from Cert Warden](https.md#use-a-certificate-from-cert-warden).
+Where the server downloads its certificate from, when [`tls_type`](#tls_type) is `CertWarden`. See [Using a certificate from Cert Warden](https.md#using-a-certificate-from-cert-warden).
 
 ```json
 "cert_warden": {
@@ -161,7 +161,7 @@ The server only sends email when it has [HTTPS](https.md). Without HTTPS, it ign
 
 All three are needed. Giving only some of them stops the server from starting.
 
-### Send email from a Gmail account
+### Sending email from a Gmail account
 
 Gmail doesn't let the server sign in with your Google password. Give it an app password instead, a separate password made just for the server.
 
@@ -206,4 +206,4 @@ The server keeps file contents in its data folder unless you give it an S3-compa
 
 The endpoint, bucket and both keys are all needed. Giving only some of them stops the server from starting.
 
-Changing where files are stored doesn't move the ones already stored. Set up S3 before anyone commits, or see [Data and backups](data.md#move-files-to-s3) to move them.
+Changing where files are stored doesn't move the ones already stored. Set up S3 before anyone commits, or see [Data and backups](data.md#moving-files-to-s3) to move them.

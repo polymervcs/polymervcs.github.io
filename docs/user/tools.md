@@ -38,7 +38,7 @@ meld "$OLD" "$NEW"
 code --diff "$OLD" "$NEW"
 ```
 
-## Check for updates
+## Checking for updates
 
 The top of **Settings** shows which version you have. Click **Check for update** to see whether there's a newer one. To update, see [Install clients](install.md#updates).
 

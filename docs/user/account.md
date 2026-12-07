@@ -32,7 +32,7 @@ The link works once, and expires after 24 hours. Your old password keeps working
 
 If you don't get an email, check your spam folder. The server sends at most one link every 5 minutes, and only to accounts that have [accepted their invite](getting-started.md#accepting-your-invite). If you haven't, ask your admin to resend your invite instead.
 
-**Forgot your password?** only appears when the server can send email, which needs [email set up](../admin/configuration.md#email) and [HTTPS](../admin/https.md). Without it, ask your admin to [reset your password](../admin/users.md#reset-someones-password).
+**Forgot your password?** only appears when the server can send email, which needs [email set up](../admin/configuration.md#email) and [HTTPS](../admin/https.md). Without it, ask your admin to [reset your password](../admin/users.md#resetting-someones-password).
 
 > [!IMPORTANT]
 > On a server that can't send email, only an admin can reset a forgotten password. If the server has only one admin, and they forget theirs, nobody can. [Set up email](../admin/configuration.md#email), or keep a second admin account.

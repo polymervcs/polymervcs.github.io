@@ -13,7 +13,7 @@ Everything the server keeps is in its data folder, `.pvcs-server`. Where that is
 | `auth/auth.secret` | The key the server signs sign-ins with. Anyone who has it could sign in as anyone, so keep it private. |
 | `cert/` | The server's [HTTPS](https.md) certificate and its private key, when HTTPS is on, and its Let's Encrypt account, when the certificate comes from Let's Encrypt. With Cert Warden, it holds the copy the server serves when Cert Warden can't be reached. Keep it private. |
 
-## Back up the server
+## Backing up the server
 
 Stop the server, copy its whole data folder somewhere safe, then start it again. Stopping it first means the databases are copied in a consistent state. If the server stores files in S3, back up the bucket too, as it isn't in the data folder.
 
@@ -38,7 +38,7 @@ To restore a backup, stop the server, put the copy in place of its data folder, 
 
 When a branch or commit is deleted, the server remembers that for 30 days, so that workspaces can catch up by downloading only what's changed. Then it forgets it. A workspace that hasn't caught up with the server for longer than that downloads the repository's whole database again instead, though not the file contents it already has. Either way, workspaces on a deleted branch or commit move off it. See [When your branch or commit is deleted](../user/branches.md#when-your-branch-or-commit-is-deleted).
 
-## Move files to S3
+## Moving files to S3
 
 The server doesn't move files when you [change where they're stored](configuration.md#file-storage), so do it yourself:
 

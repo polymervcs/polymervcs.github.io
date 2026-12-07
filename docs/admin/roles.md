@@ -4,12 +4,12 @@ Each person on a server has one role, and a role is a set of permissions. Manage
 
 ## The built-in roles
 
-- **admin** has every permission, always. It can't be changed, renamed or deleted. The owner account you [created first](setup.md#create-the-admin-account) has it.
+- **admin** has every permission, always. It can't be changed, renamed or deleted. The owner account you [created first](setup.md#creating-the-admin-account) has it.
 - **developer** is the role everyone you [invite](users.md) gets. It starts out with the permissions marked below, and you can change them.
 
-You can add more roles, and [give them to people](users.md#change-someones-role) on the **Users** page.
+You can add more roles, and [give them to people](users.md#changing-someones-role) on the **Users** page.
 
-## Change what a role can do
+## Changing what a role can do
 
 1. Under **Permissions**, choose the role.
 2. Check the permissions it should have, and uncheck the others.
@@ -26,8 +26,8 @@ To add a role, enter its name under **Add a role** and click **Add role**. To re
 | List users | See the **Users** page | ✓ |
 | Invite users | Invite people, and resend invites | |
 | Remove users | Remove people from the server | |
-| Change user roles | Give people a different role. See [Change someone's role](users.md#change-someones-role) | |
-| Reset user passwords | Send people password reset links, and force resets. See [Reset someone's password](users.md#reset-someones-password) | |
+| Change user roles | Give people a different role. See [Changing someone's role](users.md#changing-someones-role) | |
+| Reset user passwords | Send people password reset links, and force resets. See [Resetting someone's password](users.md#resetting-someones-password) | |
 | List permissions | See which permissions each role and person has | ✓ |
 | List roles | See the **Roles & Permissions** page | ✓ |
 | Edit roles | Add, rename and delete roles, and change their permissions | |

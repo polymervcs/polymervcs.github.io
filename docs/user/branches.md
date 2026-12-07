@@ -1,12 +1,12 @@
 # Branches
 
-## See branches and commits
+## Seeing branches and commits
 
-- **Branch Explorer** draws the repository's branches and their commits, laid out by date, with arrows from where each branch was created and from each merge. Your workspace's position is shown too. Select a commit and click **Details** to see what it changed. Click **Refresh**, at the top, to show commits others have made since. See [Get your team's latest changes](#get-your-teams-latest-changes).
+- **Branch Explorer** draws the repository's branches and their commits, laid out by date, with arrows from where each branch was created and from each merge. Your workspace's position is shown too. Select a commit and click **Details** to see what it changed. Click **Refresh**, at the top, to show commits others have made since. See [Getting your team's latest changes](#getting-your-teams-latest-changes).
 - **Branches** lists every branch, by its full name.
 - **Commits** lists every commit.
 
-## Create a branch
+## Creating a branch
 
 1. Right-click the commit to start the branch from, in **Branch Explorer** or **Commits**, and click **Create branch from this commit**.
 2. Enter a **Branch Name**.
@@ -17,7 +17,7 @@ The new branch is a child of the commit's branch. Creating `feature` from a comm
 
 From the command line, `pvcs branch <name>` creates a branch from your workspace's commit. See [Command line](command-line.md).
 
-## Switch branches
+## Switching branches
 
 Right-click a branch in **Branches** and click **Switch to branch**. Your workspace moves to the branch's latest commit, and PolymerVCS rewrites its files to match. Files that a `.pvcsignore` ignores are left as they are.
 
@@ -27,7 +27,7 @@ You can't switch while you have pending changes, or while a merge is in progress
 
 New commits always go on a branch's latest commit, so switching to an older commit is for looking at the files as they were. To make changes from there, create a branch from it.
 
-## Get your team's latest changes
+## Getting your team's latest changes
 
 When someone else commits to the branch your workspace is on, your workspace stays on the commit it was on, which is no longer the branch's latest. To move up to theirs, switch to your own branch again: right-click it in **Branches** and click **Switch to branch**, or run [`pvcs switch`](command-line.md#pvcs-switch-branch) with its full name. Your workspace moves to the branch's latest commit, and its files are rewritten to match.
 
@@ -35,7 +35,7 @@ The GUI client catches up with the server whenever it reloads the workspace, suc
 
 Switching needs no pending changes, so get the latest changes before you start work. Once your workspace is behind its branch, you can't commit there either. See [A commit on this branch already has this parent](troubleshooting.md#pending-changes) for what to do then.
 
-## Rename a branch
+## Renaming a branch
 
 1. Right-click a branch in **Branches** and click **Rename Branch**.
 2. Enter the new name, and click **Save**.
@@ -44,7 +44,7 @@ Renaming a branch changes its full name, and the full names of the branches unde
 
 A renamed branch stays a destination branch of the same [lock rules](../admin/lock-rules.md#branches). Their excluded branches are matched by full name, though, so renaming can change which branches they exclude.
 
-## Delete a branch
+## Deleting a branch
 
 Right-click a branch in **Branches**, click **Delete Branch**, then click **Delete**. A branch can only be deleted when:
 

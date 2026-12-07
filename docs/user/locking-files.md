@@ -7,7 +7,7 @@ Your server's admin chooses which files are locked by setting up [lock rules](..
 > [!NOTE]
 > A lock doesn't stop anyone editing the file on their own computer. It stops them committing it. Check a file's lock before you start work on it, so you don't make changes you can't commit.
 
-## Lock a file
+## Locking a file
 
 While a workspace is open in the GUI client, PolymerVCS locks a file as soon as you save a change to it, if a lock rule covers it. You don't have to do anything.
 
@@ -40,13 +40,13 @@ When you commit it on another branch, such as `main/feature` for a lock toward `
 
 Someone who needs to change a retained file sooner can merge your commit into their own branch first. Once they have your version, they can lock it.
 
-## Release a lock
+## Releasing a lock
 
 If you decide not to change a file after all, release its lock so that others can have it. Right-click the file in **Pending Changes** and click **Release lock**. [Undoing](committing-changes.md#undoing-changes) a change also releases its lock.
 
 If you've already committed a version of the file, releasing its lock goes back to **Retained**, so your commit keeps it until it reaches the destination branch.
 
-Admins can release or remove anyone's lock. See [See and release locks](../admin/lock-rules.md#see-and-release-locks).
+Admins can release or remove anyone's lock. See [Seeing and releasing locks](../admin/lock-rules.md#seeing-and-releasing-locks).
 
 ## When a file can't be locked
 

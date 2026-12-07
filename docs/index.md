@@ -18,7 +18,7 @@ If you want to run a server, [install it](admin/install.md) and [set it up](admi
 
 ## Current Limitations
 
-- HTTPS requires a domain name, and is only served to clients on port 443. A certificate from Let's Encrypt also needs the server to be reachable from the internet. A server only reachable on a private network or VPN needs a certificate from [Cert Warden](admin/https.md#use-a-certificate-from-cert-warden), or [its own certificate](admin/https.md#use-your-own-certificate).
-- Your own certificate isn't reloaded when you renew it, and you must restart the server. See [Renew it](admin/https.md#renew-it).
+- HTTPS requires a domain name, and is only served to clients on port 443. A certificate from Let's Encrypt also needs the server to be reachable from the internet. A server only reachable on a private network or VPN needs a certificate from [Cert Warden](admin/https.md#using-a-certificate-from-cert-warden), or [its own certificate](admin/https.md#using-your-own-certificate).
+- Your own certificate isn't reloaded when you renew it, and you must restart the server. See [Renewing it](admin/https.md#renewing-it).
 - Email needs HTTPS, and therefore your own domain name. See [Invite links and email](admin/https.md#invite-links-and-email).
 - Sending email through mail servers that only offer port 587 with STARTTLS isn't supported yet. See [Configuration](admin/configuration.md#email).

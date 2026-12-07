@@ -1,6 +1,6 @@
 # Set up the server
 
-## Create the admin account
+## Creating the admin account
 
 As soon as the server is [installed](install.md), open its web UI in a browser, at `http://<server's IP address>:3000`, such as `http://192.168.1.20:3000`. On the computer the server runs on, that's `http://localhost:3000`.
 
@@ -24,7 +24,7 @@ Once you're signed in, the bar at the top has links to:
 - **Users**, where you invite people and remove them. See [Users and invites](users.md).
 - **Roles & Permissions**, where you choose what each role can do. See [Roles and permissions](roles.md).
 - **Lock Rules**, where you choose which files are locked. See [Lock rules](lock-rules.md).
-- **File Locks**, where you see who has which files locked, and release locks. See [See and release locks](lock-rules.md#see-and-release-locks).
+- **File Locks**, where you see who has which files locked, and release locks. See [Seeing and releasing locks](lock-rules.md#seeing-and-releasing-locks).
 
 Everyone on the server can sign in to the web UI, but the links only appear for people whose role can use them. The bar also shows the server's version, when there's a newer version available, and the email address of whoever's signed in. Click that to open their account page, where they can [change their password](../user/account.md#changing-your-password). **Sign out**, at the right, signs out of the web UI.
 
@@ -37,4 +37,4 @@ Everyone on the server can sign in to the web UI, but the links only appear for 
    Do this before your team creates workspaces, as each workspace remembers the address it was created with.
 2. To have invites emailed, [set up email](configuration.md#email). This needs HTTPS. Without it, you copy each invite link and send it yourself.
 3. [Invite your team](users.md).
-4. Send them the server's address, such as `pvcs.example.com` or `192.168.1.20:3000`, and point them to [Install clients](../user/install.md) and [Get started](../user/getting-started.md).
+4. Send them the server's address, such as `pvcs.example.com` or `192.168.1.20:3000`, and point them to [Install clients](../user/install.md) and [Getting started](../user/getting-started.md).

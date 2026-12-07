@@ -44,7 +44,7 @@ What `pvcs signin` was given isn't an email address, so it wasn't sent to the se
 ## Passwords
 
 **There's no Forgot your password? link.**\
-The server can't send email, so it can't send you a reset link. Ask your admin to [reset your password](../admin/users.md#reset-someones-password).
+The server can't send email, so it can't send you a reset link. Ask your admin to [reset your password](../admin/users.md#resetting-someones-password).
 
 **I didn't get a password reset email.**\
 Check your spam folder. The server sends at most one link every 5 minutes, and none to an account that hasn't [accepted its invite](getting-started.md#accepting-your-invite). If it still doesn't arrive, ask your admin to check the server's [logs](../admin/maintenance.md#logs), or to reset your password for you.
@@ -53,7 +53,7 @@ Check your spam folder. The server sends at most one link every 5 minutes, and n
 The link has already been used, a newer one has replaced it, or it's more than 24 hours old. [Ask for a new one](account.md#resetting-a-forgotten-password), and use the newest email.
 
 **This server cannot send emails, ask an administrator to reset your password**\
-The server can't email you a reset link. Ask your admin to [reset your password](../admin/users.md#reset-someones-password).
+The server can't email you a reset link. Ask your admin to [reset your password](../admin/users.md#resetting-someones-password).
 
 **Your current password is incorrect**\
 To change your password, enter the one you use now first. If you've forgotten it, [reset it](account.md#resetting-a-forgotten-password) instead.
@@ -81,7 +81,7 @@ Your workspace is on an older commit of its branch, usually because someone else
 Deleting the commit your workspace is on moves the workspace back to the commit before it, which can't be done while you have pending changes. Commit or undo them first. See [Deleting a commit](committing-changes.md#deleting-a-commit).
 
 **This commit is being merged from and cannot be deleted**\
-Your workspace has a merge in progress from this commit. Finish the merge by applying and committing it, or [cancel it](merging.md#cancel-a-merge), then delete the commit.
+Your workspace has a merge in progress from this commit. Finish the merge by applying and committing it, or [cancel it](merging.md#cancelling-a-merge), then delete the commit.
 
 ## Branches
 
@@ -114,7 +114,7 @@ A workspace has one merge at a time. Finish or cancel the current one first.
 You chose to merge from the commit your workspace is already on, such as by running `pvcs merge-from-branch` with your workspace's own branch. Merge from a commit on the other branch.
 
 **Commit … is already in the history of commit …**\
-The commit you chose to merge from is already part of your branch, so there's nothing to merge. You may have merged it before, or your branch may have been created from it. Only commits made on the other branch since then can be merged. See [Start a merge](merging.md#start-a-merge).
+The commit you chose to merge from is already part of your branch, so there's nothing to merge. You may have merged it before, or your branch may have been created from it. Only commits made on the other branch since then can be merged. See [Starting a merge](merging.md#starting-a-merge).
 
 **… has already been resolved, so undo its resolution first**\
 You chose how to resolve a conflict that's already resolved. To change how it's resolved, right-click it under **Merged changed items**, **Merged added items** or **Merged deleted items** in **Pending Changes**, click **Undo resolution**, then resolve it again.
@@ -132,7 +132,7 @@ Resolve every item under **Conflicting items** in the **Merge** tab.
 The merge would replace a file you've changed. Undo your change to it. Or, to keep the change, cancel the merge, commit the change, and start the merge again.
 
 **The merge must be resolved before it can be committed**\
-Resolve every conflict and click **Apply Merge** in the **Merge** tab, then commit. See [Apply and commit the merge](merging.md#apply-and-commit-the-merge).
+Resolve every conflict and click **Apply Merge** in the **Merge** tab, then commit. See [Applying and committing the merge](merging.md#applying-and-committing-the-merge).
 
 **A merge can only be committed when all pending changes are marked to be committed**\
 A merge commit includes every pending change. Check them all, then commit.
@@ -152,10 +152,10 @@ See [When a file can't be locked](locking-files.md#when-a-file-cant-be-locked).
 `pvcs lock` or `pvcs unlock` was given a path outside the workspace, such as one with too many `..` in it. Give each file's path from the workspace's top folder, such as `art/hero.png`, and run the command from there.
 
 **The lock on … has changed hands. Try again**, **One of the locks no longer exists**\
-While you were releasing or removing a lock, someone else took it, or it was released or removed. Nothing was released. Try again, which picks up the lock as it is now. On the **File Locks** page of the server's web UI, reload the page first. See [Release a lock](locking-files.md#release-a-lock).
+While you were releasing or removing a lock, someone else took it, or it was released or removed. Nothing was released. Try again, which picks up the lock as it is now. On the **File Locks** page of the server's web UI, reload the page first. See [Releasing a lock](locking-files.md#releasing-a-lock).
 
 **The changes were undone, but their file locks couldn't be released: …**\
-The undo worked, but you still hold the locks on the files it undid, so nobody else can change them. The end of the message says why. As the files are no longer pending changes, release their locks with [`pvcs unlock`](command-line.md#pvcs-unlock-paths), or on the **File Locks** page of the server's web UI. See [Release a lock](locking-files.md#release-a-lock).
+The undo worked, but you still hold the locks on the files it undid, so nobody else can change them. The end of the message says why. As the files are no longer pending changes, release their locks with [`pvcs unlock`](command-line.md#pvcs-unlock-paths), or on the **File Locks** page of the server's web UI. See [Releasing a lock](locking-files.md#releasing-a-lock).
 
 **… has no lock toward …**\
 `pvcs unlock` was given a file that nobody holds a lock on, so there's nothing to release. Run [`pvcs locks --all`](command-line.md#pvcs-locks) to see which files are locked.
@@ -194,4 +194,4 @@ The GUI client drops workspaces it can't find, such as ones that were moved or d
 The download of file contents from the server was cut off or damaged, such as by a dropped connection. Try again. Files that were already downloaded aren't downloaded again, so it carries on from where it stopped.
 
 **The server is missing … of the requested blobs**\
-The server couldn't find the contents of some files. Trying again won't help. Ask your admin to check the server's [logs](../admin/maintenance.md#logs), and that its [file storage](../admin/configuration.md#file-storage) is set up the same as when those files were committed. Files can go missing after storage moves to S3 before the existing ones are [copied over](../admin/data.md#move-files-to-s3).
+The server couldn't find the contents of some files. Trying again won't help. Ask your admin to check the server's [logs](../admin/maintenance.md#logs), and that its [file storage](../admin/configuration.md#file-storage) is set up the same as when those files were committed. Files can go missing after storage moves to S3 before the existing ones are [copied over](../admin/data.md#moving-files-to-s3).

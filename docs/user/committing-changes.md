@@ -28,7 +28,7 @@ To select several items, click one, then Shift-click or Ctrl-click others (Cmd-c
 
 PolymerVCS uploads the checked changes, and records them as a new commit on your workspace's branch. Unchecked changes stay pending.
 
-You can only commit when your workspace is on its branch's latest commit. If it's on an older one, [create a branch](branches.md#create-a-branch) from that commit, and commit there. To stay on the same branch when someone else commits to it, [get their changes](branches.md#get-your-teams-latest-changes) before you start work.
+You can only commit when your workspace is on its branch's latest commit. If it's on an older one, [create a branch](branches.md#creating-a-branch) from that commit, and commit there. To stay on the same branch when someone else commits to it, [get their changes](branches.md#getting-your-teams-latest-changes) before you start work.
 
 ## Undoing changes
 

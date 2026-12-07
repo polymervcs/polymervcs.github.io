@@ -4,7 +4,7 @@ PolymerVCS Server runs on Linux, macOS and Windows, or in Docker. The installers
 
 Once it's installed, the server listens on port 3000, on every network interface. Then [set it up](setup.md) straight away, as whoever opens its web UI first becomes its admin.
 
-The firewall steps below open port 3000, for a server reached by IP address. To [use HTTPS](https.md), open TCP and UDP port 443 as well. See [Open the firewall](https.md#open-the-firewall).
+The firewall steps below open port 3000, for a server reached by IP address. To [use HTTPS](https.md), open TCP and UDP port 443 as well. See [Opening the firewall](https.md#opening-the-firewall).
 
 ## Debian, Ubuntu and Linux Mint
 
@@ -109,11 +109,11 @@ docker run -d --name polymervcs --restart unless-stopped \
   ghcr.io/polymervcs/polymervcs:latest
 ```
 
-Leave out `TLS_TYPE` the first time, to do a trial run. See [Use a certificate from Let's Encrypt](https.md#use-a-certificate-from-lets-encrypt). Port 80 only redirects browsers to HTTPS, so you can leave out `-p 80:80` and `PORT`.
+Leave out `TLS_TYPE` the first time, to do a trial run. See [Using a certificate from Let's Encrypt](https.md#using-a-certificate-from-lets-encrypt). Port 80 only redirects browsers to HTTPS, so you can leave out `-p 80:80` and `PORT`.
 
-To get the certificate from [Cert Warden](https.md#use-a-certificate-from-cert-warden) instead, set `TLS_TYPE` to `CertWarden`, along with `CERT_WARDEN_URL`, `CERT_WARDEN_CERT_API_KEY` and `CERT_WARDEN_KEY_API_KEY`. See [Run Cert Warden alongside the server with Docker Compose](https.md#run-cert-warden-alongside-the-server-with-docker-compose) for a Docker Compose file with both.
+To get the certificate from [Cert Warden](https.md#using-a-certificate-from-cert-warden) instead, set `TLS_TYPE` to `CertWarden`, along with `CERT_WARDEN_URL`, `CERT_WARDEN_CERT_API_KEY` and `CERT_WARDEN_KEY_API_KEY`. See [Running Cert Warden alongside the server with Docker Compose](https.md#running-cert-warden-alongside-the-server-with-docker-compose) for a Docker Compose file with both.
 
-To use your own certificate, set `TLS_TYPE` to `Custom`, and mount the folder that holds it as `/root/.pvcs-server/cert`. See [Put the files in place](https.md#put-the-files-in-place).
+To use your own certificate, set `TLS_TYPE` to `Custom`, and mount the folder that holds it as `/root/.pvcs-server/cert`. See [Putting the files in place](https.md#putting-the-files-in-place).
 
 Rootless Docker and Podman can't publish port 443 until you let them. See [Rootless Docker and Podman](https.md#rootless-docker-and-podman).
 
@@ -153,7 +153,7 @@ Other settings can be given as environment variables too. See [Configuration](co
 
 Without HTTPS, keep the container's port and the published port the same, such as `3000:3000`. Invite links use the server's own port, so with `8080:3000`, for example, they'd point at the wrong one. To use another port, set `PORT` as well, such as `-e PORT=8080 -p 8080:8080`.
 
-## Run it by hand
+## Running it by hand
 
 The server is one program, `pvcsserver` (`pvcsserver.exe` on Windows), with a `public` folder next to it. Run as yourself, it keeps its data in `.pvcs-server` in your home folder. `pvcsserver --help` lists its options, which are described in [Configuration](configuration.md).
 
@@ -163,6 +163,6 @@ The server is one program, `pvcsserver` (`pvcsserver.exe` on Windows), with a `p
 | macOS | `/usr/local/lib/polymervcs-server/pvcsserver` |
 | Windows | `C:\Program Files\PolymerVCS Server\pvcsserver.exe` |
 
-On Linux, only root can listen on ports below 1024, such as the 443 that [HTTPS](https.md) needs. To let the server do that as your own user, run `sudo setcap cap_net_bind_service=+ep` on the program, and again after each update. The installed service already can. See [Run by hand on Linux](https.md#run-by-hand-on-linux). macOS and Windows let any user listen on port 443.
+On Linux, only root can listen on ports below 1024, such as the 443 that [HTTPS](https.md) needs. To let the server do that as your own user, run `sudo setcap cap_net_bind_service=+ep` on the program, and again after each update. The installed service already can. See [Running by hand on Linux](https.md#running-by-hand-on-linux). macOS and Windows let any user listen on port 443.
 
 Stop the service before running the server by hand. Both would use the same port, and they'd each have their own data folder, as they run as different users.
