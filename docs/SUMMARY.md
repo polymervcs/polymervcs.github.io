@@ -28,3 +28,7 @@
 - [Lock rules](admin/lock-rules.md)
 - [Data and backups](admin/data.md)
 - [Updates and logs](admin/maintenance.md)
+
+# Misc.
+
+- [AI Disclosure](misc/ai-disclosure.md)

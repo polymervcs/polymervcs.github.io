@@ -3,7 +3,12 @@
 PolymerVCS is a version control system for game development, and for other projects that mix text with large binary files.
 
 > [!WARNING]
-> PolymerVCS is in alpha. Expect bugs, feature changes, and irrecoverable data loss. Don't use it for production work yet, and keep a copy of anything you can't afford to lose.
+> PolymerVCS is in alpha. Expect bugs, feature changes, and irrecoverable data loss.\
+> DO NOT use it for production workloads.
+
+> [!NOTE]
+> PolymerVCS was developed with the assistance of LLMs and other generative AI tools.\
+> For more information, please see the [AI Disclosure](misc/ai-disclosure.md) page.
 
 ## PolymerVCS apps
 
