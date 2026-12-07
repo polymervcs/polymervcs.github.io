@@ -2,25 +2,25 @@
 
 ## Servers and repositories
 
-Each PolymerVCS server holds one, and only one, repository: every file, branch, commit and the entire history of the project. You will be sent the invite link by an Admin, either directly or via email.
+Each PolymerVCS server holds one, and only one, repository: the database containing every file, branch, commit and the entire history of the project.
 
 ## Workspaces
 
-A workspace is a folder on your computer with the repository's files in it, as they are at one commit, plus whatever you've changed since. You can have as many workspaces as you like, including several of the same repository.
+A workspace is a folder on your computer where you manage your ongoing work with a project, and get updates from the connected server & repository.
 
-Each workspace contains a hidden `.pvcs` folder. Here, PolymerVCS keeps all workspace info and a local copy of the repository's database. **Do Not** modify anything in this folder.
+You can have as many workspaces as you like, on whichever machines you like, including several of the same repository.
+
+Each workspace contains a hidden `.pvcs` folder. This is where PolymerVCS stores the behind-the-scenes workspace info, and a local copy of the repository. **Do Not** modify anything in this folder.
 
 ## Branches
 
 Every repository starts with one branch, `main`. Each other branch is created from a commit on an existing branch, which makes it a child of that branch.
 
-A branch's full name shows where it is in this tree. A branch called `feature`, created from a commit on `main`, has the full name `main/feature`, and a branch called `experiment` created from it is `main/feature/experiment`. Two children of the same branch can't have the same name.
+A branch's full name shows where it is in this tree. A branch called `feature`, created from a commit on `main`, has the full name `main/feature`, and a branch called `experiment` created from it is `main/feature/experiment`. No branches with the same parent can have the same name.
 
 ## Commits
 
-A commit records a set of changes to the repository's files, with a comment describing them. Each commit is on one branch, and the newest is the branch's latest commit.
-
-New commits always go on top of a branch's latest commit. If your workspace is on an older commit, you can look at the files as they were, but to commit changes from there, you [create a branch](branches.md#create-a-branch) from it first.
+A commit records a set of changes to the repository's files. Every commit lives on a given branch, and has comment describing its changes.
 
 ## Your workspace's commit
 
@@ -28,7 +28,7 @@ A workspace is always either working off of a given commit, or an empty branch. 
 
 ## Pending changes
 
-Pending changes are how the files in your workspace differ from its commit: files you've changed, added, deleted or renamed. The GUI client notices them as you work. Each one has a checkbox, and the checked ones are what **Commit** and **Undo** act on. See [Committing changes](committing-changes.md).
+Pending changes describe what's been changed, added, deleted, moved, or renamed, from the workspace's working commit.
 
 ## Merging
 
@@ -36,6 +36,6 @@ Merging brings the changes from another commit into your workspace. For example,
 
 ## File locks
 
-Some files, like textures, models, audio and scenes, can't be merged. A file lock makes sure only one person changes such a file at a time: while you hold its lock, nobody else can commit changes to it. Your server's admin chooses which files are locked by setting up [lock rules](../admin/lock-rules.md), and the GUI client locks a file as soon as you save a change to it.
+Some files, like textures, 3D models, and audio can't be merged. A file lock makes sure only one person changes such a file at a time: while you hold its lock, nobody else can commit changes to it. Your server's admin chooses which files are locked by setting up [lock rules](../admin/lock-rules.md), and the GUI client locks a file as soon as you save a change to it.
 
 Each lock is *toward* a destination branch, usually `main`. Committing the file on that branch releases the lock. Committing it on another branch, such as `main/feature`, means the lock is **Retained** by your commit until you merge it into the destination branch. See [Locking files](locking-files.md).
