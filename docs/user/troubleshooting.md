@@ -3,7 +3,7 @@
 ## Signing in
 
 **Sign in Failed. Please check your username and password.**\
-Check the server's address as well as your email address and password. A server with a domain name, such as `pvcs.example.com`, needs no port. One reached by IP address needs its port, such as `192.168.1.20:3000`. If you haven't [accepted your invite](getting-started.md#accepting-your-invite) yet, do that first. If you've forgotten your password, [reset it](account.md#reset-a-forgotten-password). If it still fails, check with your admin that the server is running and that your computer can reach it.
+Check the server's address as well as your email address and password. A server with a domain name, such as `pvcs.example.com`, needs no port. One reached by IP address needs its port, such as `192.168.1.20:3000`. If you haven't [accepted your invite](getting-started.md#accepting-your-invite) yet, do that first. If you've forgotten your password, [reset it](account.md#resetting-a-forgotten-password). If it still fails, check with your admin that the server is running and that your computer can reach it.
 
 **Enter a domain name, or an IP address for a server without TLS**, **Enter a server address, like …**, **… isn't a server address**\
 The server's address is empty, or isn't in a form PolymerVCS understands. Enter a domain name, such as `pvcs.example.com`, or an IP address and port, such as `192.168.1.20:3000`, without anything after it.
@@ -50,13 +50,13 @@ The server can't send email, so it can't send you a reset link. Ask your admin t
 Check your spam folder. The server sends at most one link every 5 minutes, and none to an account that hasn't [accepted its invite](getting-started.md#accepting-your-invite). If it still doesn't arrive, ask your admin to check the server's [logs](../admin/maintenance.md#logs), or to reset your password for you.
 
 **This password reset link is not valid**, **This password reset link has expired**\
-The link has already been used, a newer one has replaced it, or it's more than 24 hours old. [Ask for a new one](account.md#reset-a-forgotten-password), and use the newest email.
+The link has already been used, a newer one has replaced it, or it's more than 24 hours old. [Ask for a new one](account.md#resetting-a-forgotten-password), and use the newest email.
 
 **This server cannot send emails, ask an administrator to reset your password**\
 The server can't email you a reset link. Ask your admin to [reset your password](../admin/users.md#reset-someones-password).
 
 **Your current password is incorrect**\
-To change your password, enter the one you use now first. If you've forgotten it, [reset it](account.md#reset-a-forgotten-password) instead.
+To change your password, enter the one you use now first. If you've forgotten it, [reset it](account.md#resetting-a-forgotten-password) instead.
 
 **Your new password must be different from your current one**\
 Choose a password you aren't already using.

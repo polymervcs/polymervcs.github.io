@@ -13,7 +13,7 @@ Your invite arrives either as an email, or as a link your admin sends you direct
 2. Choose a strong password.
 3. Click **Set password**.
 
-That also signs you in to the server's web UI on your browser, but you can close it for now. It's where you can [change or reset your password](account.md#change-your-password) if you forget it.
+That also signs you in to the server's web UI on your browser, but you can close it for now. It's where you can [change or reset your password](account.md#changing-your-password) if you forget it.
 
 Each invite link only works once, and it expires 7 days after it was sent. If it expired, ask your admin to resend your invite.
 
