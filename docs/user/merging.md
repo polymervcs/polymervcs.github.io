@@ -6,7 +6,7 @@ Changes are merged *into* your workspace, so first switch to the branch that sho
 
 ## Starting a merge
 
-1. Commit or undo your pending changes, so the merge can't overwrite them.
+1. Commit or undo your pending changes. A merge can't start while you have any.
 2. [Switch](branches.md#switching-branches) to the branch you're merging into.
 3. Right-click the commit to merge from, usually the latest commit of the other branch, in **Branch Explorer** or **Commits**, and click **Merge from this commit**.
 
@@ -18,7 +18,7 @@ There's nothing to merge from a commit that's already part of your branch's hist
 
 The top of the **Merge** tab says which branch you're merging from, and how many of the conflicts are resolved. Below that are:
 
-- **Conflicting items**, which were changed on both sides. You resolve each of these.
+- **Conflicting items**, which were changed on both sides, or which have [the same name as one of yours](#files-with-the-same-name). You resolve each of these.
 - **Changed items**, **Added items** and **Deleted items**, which were only changed on the other side. They're merged for you when you apply the merge.
 
 To resolve conflicts, select them, right-click, and choose one of:
@@ -29,9 +29,22 @@ To resolve conflicts, select them, right-click, and choose one of:
 
 A resolved conflict is written to your workspace straight away, and listed in the **Pending Changes** tab under **Merged changed items**, **Merged added items** or **Merged deleted items**. To see what you've changed in one since resolving it, right-click it there and click **Diff to merge resolution**. To change your mind about one, right-click it there and click **Undo resolution**. That's only there until you apply the merge. After that, to start over, [cancel the merge](#cancelling-a-merge).
 
+### Files with the same name
+
+Some systems, such as Windows and macOS, treat names that only differ in case as the same name, like `README.md` and `Readme.md`. Some also treat different forms of the same accented letter as the same. So a folder can't have both, and a commit can't either.
+
+If the branch you're merging from adds a file or folder with the same name as one your branch has in the same folder, it's a conflict. It's listed with the name of yours after it, such as `Readme.md (same name as README.md)`. Only one of the two can be kept, so choose:
+
+- **Keep incoming changes**, to delete your file or folder, along with any ignored files in it, and use the incoming one.
+- **Keep workspace changes**, to keep yours, and leave the incoming one out of the merge.
+
+These can't be merged in an external tool.
+
 ## Applying and committing the merge
 
-Once every conflict is resolved, click **Apply Merge**. PolymerVCS writes the rest of the other side's changes into your workspace, and the **Merge** tab closes. If applying the merge would overwrite one of your pending changes, it stops and says which, so you can undo that first.
+Once every conflict is resolved, click **Apply Merge**. PolymerVCS writes the rest of the other side's changes into your workspace, and the **Merge** tab closes.
+
+Like starting a merge, applying it needs no pending changes. That includes changes you've made since starting the merge, even to the files whose conflicts you've resolved. Undo them first. To keep one, copy the file somewhere safe before you undo it, and make the change again once you've applied the merge.
 
 The merged changes are now pending changes. Check that everything works, then [commit](committing-changes.md#committing) as usual. A merge commit has to include every pending change, so leave them all checked. In **Branch Explorer**, an arrow shows where the merge came from.
 

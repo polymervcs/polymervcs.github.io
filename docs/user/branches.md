@@ -13,7 +13,7 @@
 3. To move your workspace onto the new branch, check **Switch to new branch**. You can't while you have pending changes.
 4. Click **Create Branch**.
 
-The new branch is a child of the commit's branch. Creating `feature` from a commit on `main` makes `main/feature`, for example. No two children of a branch can have the same name.
+The new branch is a child of the commit's branch. Creating `feature` from a commit on `main` makes `main/feature`, for example. No two children of a branch can have the same name. A name can't contain `/`, as that separates the names in a full name.
 
 From the command line, `pvcs branch <name>` creates a branch from your workspace's commit. See [Command line](command-line.md).
 
@@ -38,7 +38,7 @@ Switching needs no pending changes, so get the latest changes before you start w
 ## Renaming a branch
 
 1. Right-click a branch in **Branches** and click **Rename Branch**.
-2. Enter the new name, and click **Save**.
+2. Enter the new name, which can't contain `/`, and click **Save**.
 
 Renaming a branch changes its full name, and the full names of the branches under it. Renaming `feature` to `forest` turns `main/feature` into `main/forest`, and `main/feature/experiment` into `main/forest/experiment`. No two children of a branch can have the same name.
 

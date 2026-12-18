@@ -4,7 +4,7 @@ Build output, caches and editor settings usually don't belong in the repository.
 
 `.pvcsignore` files work like Git's `.gitignore` files:
 
-- A `.pvcsignore` can be in any folder of the workspace. Its patterns apply to what's in that folder and the folders under it.
+- A `.pvcsignore` can be in any folder of the workspace. Its patterns apply to what's in that folder and the folders under it. It has to be spelled exactly `.pvcsignore`, in lower case, on every system. Another spelling, such as `.PvcsIgnore`, holds no patterns, and [can't be committed](committing-changes.md#names-that-cant-be-committed).
 - Each line is a pattern. Blank lines, and lines starting with `#`, are skipped.
 - `*` matches anything except `/`, `?` matches one character, and `**` matches any number of folders.
 - A pattern ending in `/` only matches folders.
@@ -13,7 +13,7 @@ Build output, caches and editor settings usually don't belong in the repository.
 - Later lines win over earlier ones, and a `.pvcsignore` in a deeper folder wins over one further up.
 - Patterns ignore case on Windows and macOS, and are case-sensitive on Linux.
 
-The `.pvcs` folder is always ignored. Changes to a `.pvcsignore` take effect straight away: newly ignored files drop out of **Pending Changes**, and files that are no longer ignored appear.
+The `.pvcs` folder is always ignored, whatever the patterns say. So is any file or folder that Windows or macOS would read as it, such as `.PVCS`. Changes to a `.pvcsignore` take effect straight away: newly ignored files drop out of **Pending Changes**, and files that are no longer ignored appear.
 
 ## Ignoring only applies to new files
 

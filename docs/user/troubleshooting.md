@@ -72,6 +72,21 @@ Changes made while the workspace wasn't open in the GUI client, or with `pvcs`, 
 **None of the pending changes are marked to be committed**\
 Check at least one item in **Pending Changes** before you commit.
 
+**Nothing to commit**\
+Your workspace has no pending changes. If you made changes while the workspace wasn't open in the GUI client, or with `pvcs`, click **Refresh** in **Pending Changes**, or run [`pvcs refresh-pending`](command-line.md#pvcs-refresh-pending), then commit.
+
+**… can't be committed: …**\
+A file or folder has a name that some systems can't write, such as `aux.png` or `notes?.txt`. The end of the message says what's wrong with it. Rename it, or [ignore it](ignoring-files.md) if it doesn't belong in the repository. See [Names that can't be committed](committing-changes.md#names-that-cant-be-committed).
+
+**… isn't valid UTF-8**\
+On Linux, a file or folder's name has bytes in it that aren't text. Rename it, or [ignore it](ignoring-files.md).
+
+**… and … can't both be in a commit: some systems read them as one name**\
+A folder has two names that only differ in case, such as `README.md` and `Readme.md`, which Windows and macOS can't have side by side. Rename or delete one of them. See [Names that can't be committed](committing-changes.md#names-that-cant-be-committed).
+
+**Changes made in the workspace won't show until it's refreshed**\
+The GUI client couldn't watch the workspace's folder for changes. Click **Refresh** in **Pending Changes** to see your changes, and again after making more. Reopening the workspace tries watching it again. The GUI client's [logs](tools.md#logs) say why it couldn't.
+
 **A commit on this branch already has this parent. Commit from the branch's latest commit or create a new branch**\
 Your workspace is on an older commit of its branch, usually because someone else has committed to it since, and new commits only go on a branch's latest commit. Create a branch from your workspace's commit and commit there. To switch to the new branch, you need to have no pending changes, so if you've already made changes, copy the changed files somewhere safe, undo them, create and switch to the branch, then copy them back.
 
@@ -87,6 +102,9 @@ Your workspace has a merge in progress from this commit. Finish the merge by app
 
 **Branch … not found**, **Branch named … not found**\
 `pvcs` was given a branch that doesn't exist. Give the branch's full name, such as `main/feature`, not just `feature`. Run [`pvcs find branches`](command-line.md#pvcs-find-branches) to list them.
+
+**Enter a branch name**, **Branch names can't contain /, which separates the names in a full name like main/feature**\
+A new name for a branch has to be just its own name, such as `feature`, not a full name like `main/feature`. To make a branch under another one, create it from a commit on that branch. See [Creating a branch](branches.md#creating-a-branch).
 
 **The workspace's branch no longer exists**\
 Someone has deleted the branch your workspace is on, and your workspace hasn't caught up with the server yet. Try again. Once it catches up, it moves off the deleted branch. See [When your branch or commit is deleted](branches.md#when-your-branch-or-commit-is-deleted).
@@ -110,6 +128,9 @@ You can't merge into a branch that doesn't have any commits yet. Commit somethin
 **Merge already in progress**\
 A workspace has one merge at a time. Finish or cancel the current one first.
 
+**Cannot start a merge while the workspace has pending changes**\
+Commit or undo your pending changes, then start the merge again. See [Starting a merge](merging.md#starting-a-merge).
+
 **Cannot merge commit into itself**\
 You chose to merge from the commit your workspace is already on, such as by running `pvcs merge-from-branch` with your workspace's own branch. Merge from a commit on the other branch.
 
@@ -118,6 +139,9 @@ The commit you chose to merge from is already part of your branch, so there's no
 
 **… has already been resolved, so undo its resolution first**\
 You chose how to resolve a conflict that's already resolved. To change how it's resolved, right-click it under **Merged changed items**, **Merged added items** or **Merged deleted items** in **Pending Changes**, click **Undo resolution**, then resolve it again.
+
+**… and … can't both be kept, as some systems read them as one name, so keep one side**\
+The conflict is between two files or folders with the same name, which can't be merged in an external tool. Choose **Keep incoming changes** or **Keep workspace changes** instead. See [Files with the same name](merging.md#files-with-the-same-name).
 
 **… has been deleted or renamed, so undo that before resolving …**\
 The conflict is in a folder you've deleted or renamed in your workspace, so resolving it would bring the folder back. [Undo](committing-changes.md#undoing-changes) the folder's deletion or rename first, then resolve the conflict.
@@ -128,8 +152,8 @@ You're cancelling the merge, or undoing a resolution, and would lose a change yo
 **All conflicts must be resolved before applying a merge**\
 Resolve every item under **Conflicting items** in the **Merge** tab.
 
-**Applying the merge would overwrite the pending changes at …, so undo them first**\
-The merge would replace a file you've changed. Undo your change to it. Or, to keep the change, cancel the merge, commit the change, and start the merge again.
+**Cannot apply a merge while the workspace has pending changes**\
+You've changed something since starting the merge, such as a file whose conflict you resolved. Undo your changes in **Pending Changes**, then apply the merge. To keep a change, copy the file somewhere safe before you undo it, and make the change again once the merge is applied. See [Applying and committing the merge](merging.md#applying-and-committing-the-merge).
 
 **The merge must be resolved before it can be committed**\
 Resolve every conflict and click **Apply Merge** in the **Merge** tab, then commit. See [Applying and committing the merge](merging.md#applying-and-committing-the-merge).
@@ -172,7 +196,7 @@ The tool isn't installed, or isn't on your `PATH`. See [Diff and merge tools](to
 The tool is set to **Custom**, but has no command. Enter one in [Settings](tools.md#custom-tools).
 
 **Couldn't parse the diff tool command …**, **Couldn't parse the merge tool command …**\
-The **Custom** command can't be split into arguments, usually because a quote has no closing quote to match it. Check that each `"` and `'` has a partner. See [Custom tools](tools.md#custom-tools).
+On Linux and macOS, the **Custom** command can't be split into arguments, usually because a quote has no closing quote to match it. Check that each `"` and `'` has a partner. See [Custom tools](tools.md#custom-tools).
 
 **Couldn't run diff tool …**, **Couldn't run merge tool …**\
 The first word of the **Custom** command isn't a program PolymerVCS can find. Use the program's full path, or add its folder to your `PATH`.

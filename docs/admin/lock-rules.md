@@ -21,9 +21,12 @@ The rules are listed in a table, where you can edit or delete each one.
 
 A pattern matches files or folders by path, like `*.png` or `**/Library/*.prefs`:
 
+- A pattern with no `/` in it, other than at its end, such as `*.png` or `Art/`, matches at any depth. One with a `/` at its start or in the middle, such as `/Art` or `Art/Characters`, matches from the top of the repository.
+- Patterns ignore case, so `*.png` matches `hero.PNG` too.
+- A pattern that matches a folder locks everything in it. A pattern ending in `/`, such as `Art/`, only matches folders.
 - `*` matches anything except `/`, and `?` matches one character.
 - `**` matches any number of folders. It has to be a whole part of the path on its own, as in `**/Library`, not `a**`.
-- `[abc]` matches one of the characters in the brackets.
+- `[abc]` matches one of the characters in the brackets, `[a-z]` one in the range, and `[!abc]` or `[^abc]` any other character.
 - `{png,jpg}` matches any of the comma-separated words. Groups can't be nested.
 - Folders are separated by `/`, never `\`, and `.` and `..` can't be used.
 

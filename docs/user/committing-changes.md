@@ -30,6 +30,22 @@ PolymerVCS uploads the checked changes, and records them as a new commit on your
 
 You can only commit when your workspace is on its branch's latest commit. If it's on an older one, [create a branch](branches.md#creating-a-branch) from that commit, and commit there. To stay on the same branch when someone else commits to it, [get their changes](branches.md#getting-your-teams-latest-changes) before you start work.
 
+## Names that can't be committed
+
+Everyone on your team has to be able to write the repository's files, whether they use Windows, macOS or Linux. So PolymerVCS refuses a file or folder whose name:
+
+- is a Windows device name, in any case, even with an extension: `CON`, `PRN`, `AUX`, `NUL`, `COM1` to `COM9`, `LPT0` to `LPT9`, `CONIN$` or `CONOUT$`, such as `aux.png` or `nul.txt`,
+- has any of `< > : " | ? * \` in it, or a control character, such as a tab,
+- ends in a dot or a space,
+- is `.pvcsignore` spelled another way, such as `.PvcsIgnore`,
+- isn't valid UTF-8, which can only happen on Linux.
+
+Names that Windows or macOS read as `.pvcs`, such as `.PVCS`, are always ignored instead. See [Ignoring files](ignoring-files.md).
+
+A folder also can't have two names that some systems treat as the same, such as `README.md` and `Readme.md`. Only Linux lets you make both, and the server refuses a commit that has both.
+
+When you add or rename a file with a name like these, the GUI client says why, and the file isn't listed in **Pending Changes**. Rename it, or if it doesn't belong in the repository, [ignore it](ignoring-files.md). Until you do, **Refresh**, `pvcs refresh-pending` and `pvcs switch` stop with an error that names it.
+
 ## Undoing changes
 
 **Undo** puts every checked item back the way it is in your workspace's working commit. Edits are discarded, deleted files come back, and added files are deleted.

@@ -122,7 +122,7 @@ Give it the branch the workspace is already on to move up to that branch's lates
 
 ### `pvcs merge-from-branch <branch>`
 
-Starts merging from the latest commit of a branch, given by its full name. Resolve and apply the merge in the GUI client. See [Merging](merging.md).
+Starts merging from the latest commit of a branch, given by its full name. Like in the GUI client, the workspace can't have pending changes. Resolve and apply the merge in the GUI client. See [Merging](merging.md).
 
 ### `pvcs lock <paths>`
 
