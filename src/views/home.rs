@@ -13,7 +13,7 @@ pub fn Home() -> Element {
                 div { class: "max-w-md",
                     h1 { class: "text-5xl font-bold", "PolymerVCS" }
                     p { class: "py-6 text-lg text-base-content/70",
-                        "An upcoming Version Control System for game development, and other projects with text and large binary files."
+                        "A Version Control System for game development, and projects with text and large binary files."
                     }
                     div { class: "flex justify-center gap-3",
                         Link { class: "btn btn-primary", to: Route::Downloads {}, "Download" }
