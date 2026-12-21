@@ -15,7 +15,7 @@ pub fn Home() -> Element {
                     p { class: "py-6 text-lg text-base-content/70",
                         "A Version Control System for game development, and projects with text and large binary files."
                     }
-                    div { class: "flex justify-center gap-3",
+                    div { class: "flex flex-wrap justify-center gap-2 sm:gap-3",
                         Link { class: "btn btn-primary", to: Route::Downloads {}, "Download" }
                         // The docs are the mdBook in book/, not a route, so this is a plain link that loads them.
                         a { class: "btn", href: "/docs/", "Documentation" }
@@ -25,6 +25,13 @@ pub fn Home() -> Element {
                             title: "PolymerVCS on GitHub",
                             "aria-label": "PolymerVCS on GitHub",
                             IconSvg { icon: &icons::GITHUB, class: "size-5" }
+                        }
+                        a {
+                            class: "btn btn-square",
+                            href: "https://bsky.app/profile/polymervcs.com",
+                            title: "PolymerVCS on Bluesky",
+                            "aria-label": "PolymerVCS on Bluesky",
+                            IconSvg { icon: &icons::BLUESKY, class: "size-5" }
                         }
                     }
                 }
